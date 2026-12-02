@@ -1,30 +1,31 @@
 {
-  "name": "hama-editor",
+  "name": "beadpix",
+  "productName": "BeadPix",
   "version": "1.0.0",
-  "description": "Desktop pixel-art editor for Hama/Perler bead patterns with templates, image tracing and a customizable Artkal palette.",
+  "description": "Desktop pixel-art editor for fuse beads with templates, image tracing and a customizable Artkal palette.",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron ."
   },
   "keywords": [
-    "hama",
-    "perler",
-    "beads",
+    "fuse-beads",
+    "bead-pattern",
     "pixel-art",
     "editor",
-    "electron"
+    "electron",
+    "craft"
   ],
   "author": "saturnhati",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saturnhati/hama-editor.git"
+    "url": "git+https://github.com/saturnhati/beadpix.git"
   },
   "bugs": {
-    "url": "https://github.com/saturnhati/hama-editor/issues"
+    "url": "https://github.com/saturnhati/beadpix/issues"
   },
-  "homepage": "https://github.com/saturnhati/hama-editor#readme",
+  "homepage": "https://github.com/saturnhati/beadpix#readme",
   "devDependencies": {
     "electron": "41.10.6",
     "electron-reloader": "1.2.3"

@@ -1,9 +1,8 @@
-# Hama Editor
+# BeadPix
 
-Editor desktop di pixel art per schemi con perline Hama/Perler. Disegni su una
-griglia di perline, crei template riutilizzabili e ricalchi un'immagine di
-riferimento. Conti le perline necessarie ed esporti il risultato in PNG o in un
-backup JSON.
+Editor desktop di pixel art per perline a fusione. Disegni su una griglia di
+perline, crei template riutilizzabili e ricalchi un'immagine di riferimento.
+Conti le perline necessarie ed esporti il risultato in PNG o in un backup JSON.
 
 [English](README.md)
 
@@ -25,6 +24,16 @@ backup JSON.
 - **Salvataggio automatico**: ogni modifica finisce nel `localStorage`
   dell'app.
 
+## Compatibilità e marchi
+
+BeadPix è pensato per perline a fusione da 5 mm e include la palette Artkal
+serie C. Le perline Hama hanno lo stesso passo da 5 mm, ma i codici mostrati
+sono Artkal.
+
+BeadPix è un progetto indipendente, non affiliato né approvato da Hama, Malte
+Haaning Plastic A/S, Artkal o Perler. I nomi dei marchi indicano solo
+compatibilità.
+
 ## Requisiti
 
 - Node.js 22.12+ (Electron 41)
@@ -34,8 +43,8 @@ backup JSON.
 ## Avvio
 
 ```bash
-git clone https://github.com/saturnhati/hama-editor.git
-cd hama-editor
+git clone https://github.com/saturnhati/beadpix.git
+cd beadpix
 npm install
 npm start
 ```
@@ -45,16 +54,16 @@ npm start
 ## Dove finiscono i tuoi lavori
 
 Tutto lo stato vive nel `localStorage` del renderer Electron con chiave
-`hama-editor:v1`.
+`beadpix:v1`.
 
 ### Cartelle del profilo
 
-- macOS: `~/Library/Application Support/hama-editor`
-- Windows: `%APPDATA%\hama-editor`
-- Linux: `~/.config/hama-editor`
+- macOS: `~/Library/Application Support/BeadPix`
+- Windows: `%APPDATA%\BeadPix`
+- Linux: `~/.config/BeadPix`
 
 Cancellare i dati dell'app o la cartella del profilo elimina template e design.
-Usa **Esporta** per scaricare un file `hama-editor-backup.json` e **Importa** per
+Usa **Esporta** per scaricare un file `beadpix-backup.json` e **Importa** per
 ripristinarlo; fallo prima di reinstallare o spostare l'app su un altro computer.
 
 ## Uso dell'editor

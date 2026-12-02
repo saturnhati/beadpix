@@ -1,13 +1,19 @@
-/* ============ Hama Editor ============ */
+/* ============ BeadPix ============ */
 (function () {
   'use strict';
 
-  const STORE_KEY = 'hama-editor:v1';
-  const H = window.HAMA;
+  const STORE_KEY = 'beadpix:v1';
+  const LEGACY_STORE_KEY = 'hama-editor:v1';
+  const H = window.BEADPIX;
   const UNCOLORED = '@';
   const LOCKED = '#';
 
   /* ---------- state ---------- */
+  function migrateLegacyStore() {
+    if (localStorage.getItem(STORE_KEY)) return;
+    const legacy = localStorage.getItem(LEGACY_STORE_KEY);
+    if (legacy) localStorage.setItem(STORE_KEY, legacy);
+  }
   function load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
@@ -19,6 +25,7 @@
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
   }
 
+  migrateLegacyStore();
   let state = load();
   if (!state || !Array.isArray(state.colors) || !state.colors.length) {
     state = {
@@ -868,7 +875,7 @@
     draw();
     const a = document.createElement('a');
     a.href = url;
-    a.download = (curName || 'hama') + '.png';
+    a.download = (curName || 'beadpix') + '.png';
     a.click();
   }
 
@@ -876,7 +883,7 @@
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'hama-editor-backup.json';
+    a.download = 'beadpix-backup.json';
     a.click();
     URL.revokeObjectURL(a.href);
   }

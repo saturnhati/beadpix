@@ -1,7 +1,7 @@
 /* Palette perline — Artkal (C-series).
    Valori hex reali (dati spettrofotometrici Perler Vault).
    C57, C64, C68, CT1 sono approssimativi (colori recenti, non in tabella). */
-window.HAMA = {
+window.BEADPIX = {
   BRANDS: ['Artkal'],
   DEFAULT_COLORS: [
     { code: 'C01', brand: 'Artkal', name: 'White',            hex: '#EAEEF3' },

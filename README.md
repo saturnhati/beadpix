@@ -1,8 +1,8 @@
-# Hama Editor
+# BeadPix
 
-A desktop pixel-art editor for Hama/Perler bead patterns. Draw on a bead grid,
-build reusable templates, and trace a reference image. Count the beads you need
-and export the result as a PNG or a JSON backup.
+A desktop pixel-art editor for fuse beads. Draw on a bead grid, build reusable
+templates, and trace a reference image. Count the beads you need and export the
+result as a PNG or a JSON backup.
 
 [Italiano](README.it.md)
 
@@ -24,6 +24,15 @@ and export the result as a PNG or a JSON backup.
 
 The interface is currently in Italian.
 
+## Compatibility and trademarks
+
+BeadPix is designed for 5 mm fuse beads and ships with the Artkal C-series
+palette. Hama beads share the same 5 mm pitch, but the codes shown are Artkal.
+
+BeadPix is an independent project, not affiliated with or endorsed by Hama,
+Malte Haaning Plastic A/S, Artkal or Perler. Brand names describe compatibility
+only.
+
 ## Requirements
 
 - Node.js 22.12+ (Electron 41)
@@ -33,8 +42,8 @@ The interface is currently in Italian.
 ## Getting started
 
 ```bash
-git clone https://github.com/saturnhati/hama-editor.git
-cd hama-editor
+git clone https://github.com/saturnhati/beadpix.git
+cd beadpix
 npm install
 npm start
 ```
@@ -44,16 +53,16 @@ npm start
 ## Where your work is stored
 
 All state lives in the Electron renderer's `localStorage` under the key
-`hama-editor:v1`.
+`beadpix:v1`.
 
 ### Profile folders
 
-- macOS: `~/Library/Application Support/hama-editor`
-- Windows: `%APPDATA%\hama-editor`
-- Linux: `~/.config/hama-editor`
+- macOS: `~/Library/Application Support/BeadPix`
+- Windows: `%APPDATA%\BeadPix`
+- Linux: `~/.config/BeadPix`
 
 Clearing the app data or the profile folder deletes templates and designs.
-Use **Esporta** to download a `hama-editor-backup.json` file and **Importa** to
+Use **Esporta** to download a `beadpix-backup.json` file and **Importa** to
 restore it; do this before reinstalling or moving the app to another machine.
 
 ## Using the editor
