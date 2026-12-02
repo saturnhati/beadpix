@@ -324,6 +324,45 @@ canvas { image-rendering: pixelated; }
 .count-row .q { font-family: 'Press Start 2P', monospace; font-size: 13px; color: var(--accent); }
 .empty-note { color: var(--muted); }
 
+/* ─── Desktop-only gate ─── */
+.mobile-gate { display: none; }
+
+@media (max-width: 999px), (hover: none) and (pointer: coarse) {
+  body { overflow: hidden; }
+  .topbar, .layout { visibility: hidden; }
+  .mobile-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 28px;
+    overflow-y: auto;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, #101b2a 0%, var(--bg) 58%);
+  }
+  .mobile-gate-icon { width: 80px; height: 80px; }
+  .mobile-gate h1 {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--accent);
+  }
+  .mobile-gate p { margin: 0; max-width: 30ch; color: var(--ink); font-size: 23px; }
+  .mobile-gate .mobile-gate-en { color: var(--muted); font-size: 19px; }
+  .mobile-gate-link {
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: 21px;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

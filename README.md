@@ -4,6 +4,8 @@ A desktop pixel-art editor for fuse beads. Draw on a bead grid, build reusable
 templates, and trace a reference image. Count the beads you need and export the
 result as a PNG or a JSON backup.
 
+**Live demo:** https://beadpix.saturnhati.com (desktop browsers; phones show a notice).
+
 [Italiano](README.it.md)
 
 ## Features

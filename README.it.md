@@ -4,6 +4,8 @@ Editor desktop di pixel art per perline a fusione. Disegni su una griglia di
 perline, crei template riutilizzabili e ricalchi un'immagine di riferimento.
 Conti le perline necessarie ed esporti il risultato in PNG o in un backup JSON.
 
+**Demo live:** https://beadpix.saturnhati.com (browser desktop; sui telefoni appare un avviso).
+
 [English](README.md)
 
 ## Funzionalità
