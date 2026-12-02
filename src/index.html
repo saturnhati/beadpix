@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Hama Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">HAMA</span> EDITOR
+    </div>
+    <div class="doc">
+      <span id="doc-kind" class="badge">—</span>
+      <input id="doc-name" type="text" placeholder="nome progetto" spellcheck="false">
+      <span id="doc-size" class="dim"></span>
+    </div>
+    <div class="actions">
+      <button id="btn-new">Nuovo</button>
+      <button id="btn-save">Salva</button>
+      <button id="btn-save-template">Salva come template</button>
+      <button id="btn-count">Conteggio</button>
+      <button id="btn-png">PNG</button>
+      <button id="btn-import">Importa</button>
+      <button id="btn-export">Esporta</button>
+      <button id="btn-zoom-out" title="Zoom -">−</button>
+      <button id="btn-zoom-in" title="Zoom +">+</button>
+      <button id="btn-grid" title="Griglia">#</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="left">
+      <div class="tools" id="tools"></div>
+      <div class="trace-box">
+        <div class="trace-head">TRACING</div>
+        <button id="trace-load">Carica immagine</button>
+        <input type="file" id="trace-file" accept="image/*" hidden>
+        <div class="row">
+          <button id="trace-zoom-out" title="Riduci (passo fine)">−</button>
+          <button id="trace-zoom-in" title="Ingrandisci (passo fine)">+</button>
+          <button id="trace-1to1" title="1 pixel = 1 cella">1:1</button>
+          <button id="trace-fit" title="Adatta alla griglia">Adatta</button>
+        </div>
+        <div class="trace-info" id="trace-info">scala: —</div>
+        <div class="row">
+          <button id="trace-move" title="Sposta immagine (trascina sul canvas)">Sposta</button>
+          <button id="trace-toggle" title="Mostra/nascondi">●</button>
+          <button id="trace-clear" title="Rimuovi immagine">✕</button>
+        </div>
+        <label>Opacità <input type="range" id="trace-opacity" min="5" max="100" value="50"></label>
+      </div>
+      <div class="palette-head">
+        <span>PERLINE</span>
+        <select id="brand-filter" title="Filtra per marca"></select>
+        <button id="btn-add-color" title="Aggiungi colore">+</button>
+      </div>
+      <div class="mode-note hidden" id="mode-note">Template: penna = perlina · gomma = vuoto</div>
+      <div class="palette" id="palette"></div>
+    </aside>
+
+    <main class="center">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="canvas"></canvas>
+      </div>
+    </main>
+
+    <aside class="right">
+      <section>
+        <div class="sec-head">TEMPLATE <button id="btn-new-template">+</button></div>
+        <p class="hint">Clicca un template per modificarlo · ▸ per usarlo come nuovo design</p>
+        <div id="template-list" class="list"></div>
+      </section>
+      <section>
+        <div class="sec-head">DESIGN <button id="btn-new-design">+</button></div>
+        <div id="design-list" class="list"></div>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- Modal colore -->
+  <div class="overlay hidden" id="color-modal">
+    <div class="modal">
+      <div class="modal-head"><h3 id="color-modal-title">Colore</h3><button class="x" data-close>✕</button></div>
+      <label>Codice</label>
+      <input id="color-code" type="text" placeholder="C01">
+      <label>Nome</label>
+      <input id="color-name" type="text" placeholder="White">
+      <label>Marca</label>
+      <select id="color-brand"></select>
+      <label>Colore</label>
+      <input id="color-hex" type="color">
+      <div class="modal-actions">
+        <button id="color-del" class="danger">Elimina</button>
+        <button id="color-save" class="primary">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal nuovo design -->
+  <div class="overlay hidden" id="new-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>Nuovo design</h3><button class="x" data-close>✕</button></div>
+      <label>Nome</label>
+      <input id="new-name" type="text" placeholder="nome design">
+      <label>Da</label>
+      <select id="new-source"></select>
+      <div id="new-dims">
+        <label>Larghezza (perline)</label>
+        <input id="new-w" type="number" min="1" max="200" value="29">
+        <label>Altezza (perline)</label>
+        <input id="new-h" type="number" min="1" max="200" value="29">
+      </div>
+      <div class="modal-actions">
+        <button id="new-cancel" class="neutral">Annulla</button>
+        <button id="new-ok" class="primary">Crea</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal conteggio -->
+  <div class="overlay hidden" id="count-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>Conteggio perline</h3><button class="x" data-close>✕</button></div>
+      <div id="count-list" class="count-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal nuovo template -->
+  <div class="overlay hidden" id="tpl-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>Nuovo template</h3><button class="x" data-close>✕</button></div>
+      <label>Nome</label>
+      <input id="tpl-name" type="text" placeholder="nome template">
+      <label>Larghezza (perline)</label>
+      <input id="tpl-w" type="number" min="1" max="200" value="29">
+      <label>Altezza (perline)</label>
+      <input id="tpl-h" type="number" min="1" max="200" value="29">
+      <div class="modal-actions">
+        <button id="tpl-cancel" class="neutral">Annulla</button>
+        <button id="tpl-ok" class="primary">Crea</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal prompt generico -->
+  <div class="overlay hidden" id="prompt-modal">
+    <div class="modal">
+      <div class="modal-head"><h3 id="prompt-title">Titolo</h3><button class="x" data-close>✕</button></div>
+      <input id="prompt-input" type="text">
+      <div class="modal-actions">
+        <button id="prompt-cancel" class="neutral">Annulla</button>
+        <button id="prompt-ok" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal conferma -->
+  <div class="overlay hidden" id="confirm-modal">
+    <div class="modal">
+      <div class="modal-head"><h3>Conferma</h3><button class="x" data-close>✕</button></div>
+      <p id="confirm-message" style="margin:0"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="neutral">Annulla</button>
+        <button id="confirm-ok" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/palette.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

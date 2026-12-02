@@ -1,0 +1,104 @@
+# Hama Editor
+
+A desktop pixel-art editor for Hama/Perler bead patterns. Draw on a bead grid,
+build reusable templates, and trace a reference image. Count the beads you need
+and export the result as a PNG or a JSON backup.
+
+[Italiano](README.it.md)
+
+## Features
+
+- **Bead grid editor**: pencil, eraser, flood fill, color picker, rectangular
+  selection with move/copy/cut/paste, undo/redo and clear.
+- **Templates and designs**: templates are reusable bead maps; a design can be
+  created empty or from a template, which keeps the template shape locked.
+- **Image tracing**: load a reference image and move, zoom or fade it under the
+  grid. Fit it to the grid or lock it to one image pixel per bead.
+- **Artkal C-series palette**: 51 colors with real hex values; add, edit or
+  delete colors and filter the palette by brand.
+- **Bead count**: per-color totals plus the number of cells still to color.
+- **PNG export**: clean image without grid or tracing overlay.
+- **JSON backup**: export and re-import the full state (colors, templates,
+  designs).
+- **Autosave**: every change is stored in the app's `localStorage`.
+
+The interface is currently in Italian.
+
+## Requirements
+
+- Node.js 22.12+ (Electron 41)
+- npm
+- macOS, Windows or Linux
+
+## Getting started
+
+```bash
+git clone https://github.com/saturnhati/hama-editor.git
+cd hama-editor
+npm install
+npm start
+```
+
+`npm start` runs `electron .`; there is no build step and no bundler.
+
+## Where your work is stored
+
+All state lives in the Electron renderer's `localStorage` under the key
+`hama-editor:v1`.
+
+### Profile folders
+
+- macOS: `~/Library/Application Support/hama-editor`
+- Windows: `%APPDATA%\hama-editor`
+- Linux: `~/.config/hama-editor`
+
+Clearing the app data or the profile folder deletes templates and designs.
+Use **Esporta** to download a `hama-editor-backup.json` file and **Importa** to
+restore it; do this before reinstalling or moving the app to another machine.
+
+## Using the editor
+
+1. Create a **template** with the `+` in the *Template* panel, or a **design**
+   with the `+` in the *Design* panel.
+2. Pick a color from the palette, then draw on the canvas. In a template the
+   pencil marks cells as "to color"; in a design it paints the selected color.
+3. Open a template and press `▸` to start a design from it; template cells stay
+   locked so the shape cannot be altered.
+4. Use **Tracing** to load a reference image and align it under the grid.
+5. Press **Conteggio** for the bead list, **PNG** for an image, **Esporta** for a
+   JSON backup.
+6. Press **Salva** to store the current document (the name field is editable).
+
+Grids can be up to 200 x 200 beads. Zoom runs from 25% to 400%; `#` toggles the
+grid.
+
+### Mouse and keyboard
+
+- Right-click a cell to pick its color.
+- Double-click or right-click a swatch to edit that palette color.
+- Press `Cmd/Ctrl+C` or `Cmd/Ctrl+X` to copy or cut the selection.
+- Press `Cmd/Ctrl+V` to paste and `Esc` to cancel.
+- Use the mouse wheel to zoom the traced image. Drag with *Sposta* to pan.
+
+## Project structure
+
+```
+main.js           Electron main process (window setup)
+src/index.html    UI markup
+src/style.css     Styles
+src/js/palette.js Artkal palette and brands
+src/js/app.js     Editor logic (canvas, tools, templates, storage, export)
+```
+
+`package.json` contains the Electron dev dependency and the `start` script.
+
+## Known limitations
+
+- The UI is Italian-only.
+- No installer yet: the app runs from source with `npm start`.
+- No automated tests; export/import and migrations are checked manually.
+- State is tied to the app profile, so backups are the only portable format.
+
+## License
+
+[MIT](LICENSE) Copyright (c) 2026 saturnhati

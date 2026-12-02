@@ -1,0 +1,32 @@
+{
+  "name": "hama-editor",
+  "version": "1.0.0",
+  "description": "Desktop pixel-art editor for Hama/Perler bead patterns with templates, image tracing and a customizable Artkal palette.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "hama",
+    "perler",
+    "beads",
+    "pixel-art",
+    "editor",
+    "electron"
+  ],
+  "author": "saturnhati",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saturnhati/hama-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saturnhati/hama-editor/issues"
+  },
+  "homepage": "https://github.com/saturnhati/hama-editor#readme",
+  "devDependencies": {
+    "electron": "41.10.6",
+    "electron-reloader": "1.2.3"
+  }
+}

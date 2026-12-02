@@ -1,0 +1,109 @@
+# Hama Editor
+
+Editor desktop di pixel art per schemi con perline Hama/Perler. Disegni su una
+griglia di perline, crei template riutilizzabili e ricalchi un'immagine di
+riferimento. Conti le perline necessarie ed esporti il risultato in PNG o in un
+backup JSON.
+
+[English](README.md)
+
+## Funzionalità
+
+- **Editor a griglia**: penna, gomma, riempimento, contagocce, selezione
+  rettangolare con sposta/copia/taglia/incolla, annulla/ripeti e svuota.
+- **Template e design**: i template sono mappe di perline riutilizzabili; un
+  design può nascere vuoto o da un template, mantenendone la forma bloccata.
+- **Ricalco immagine**: carica un'immagine di riferimento e spostala,
+  ingrandiscila o rendila più trasparente sotto la griglia. Adattala alla griglia
+  o bloccala a un pixel immagine per perlina.
+- **Palette Artkal serie C**: 51 colori con hex reali; aggiungi, modifica o
+  elimina colori e filtra la palette per marca.
+- **Conteggio perline**: totali per colore più le celle ancora da colorare.
+- **Export PNG**: immagine pulita, senza griglia né immagine di ricalco.
+- **Backup JSON**: esporta e reimporta l'intero stato (colori, template,
+  design).
+- **Salvataggio automatico**: ogni modifica finisce nel `localStorage`
+  dell'app.
+
+## Requisiti
+
+- Node.js 22.12+ (Electron 41)
+- npm
+- macOS, Windows o Linux
+
+## Avvio
+
+```bash
+git clone https://github.com/saturnhati/hama-editor.git
+cd hama-editor
+npm install
+npm start
+```
+
+`npm start` esegue `electron .`; non ci sono build step né bundler.
+
+## Dove finiscono i tuoi lavori
+
+Tutto lo stato vive nel `localStorage` del renderer Electron con chiave
+`hama-editor:v1`.
+
+### Cartelle del profilo
+
+- macOS: `~/Library/Application Support/hama-editor`
+- Windows: `%APPDATA%\hama-editor`
+- Linux: `~/.config/hama-editor`
+
+Cancellare i dati dell'app o la cartella del profilo elimina template e design.
+Usa **Esporta** per scaricare un file `hama-editor-backup.json` e **Importa** per
+ripristinarlo; fallo prima di reinstallare o spostare l'app su un altro computer.
+
+## Uso dell'editor
+
+1. Crea un **template** con il `+` nel pannello *Template*, oppure un **design**
+   con il `+` nel pannello *Design*.
+2. Scegli un colore dalla palette e disegna sulla tela. In un template la penna
+   segna le celle "da colorare"; in un design dipinge il colore selezionato.
+3. Apri un template e premi `▸` per iniziare un design da lì; le celle del
+   template restano bloccate, così la forma non si può alterare.
+4. Usa **Tracing** per caricare un'immagine di riferimento e allinearla sotto la
+   griglia.
+5. Premi **Conteggio** per l'elenco delle perline, **PNG** per un'immagine,
+   **Esporta** per un backup JSON.
+6. Premi **Salva** per memorizzare il documento corrente (il campo del nome è
+   modificabile).
+
+Le griglie arrivano fino a 200 x 200 perline. Lo zoom va dal 25% al 400%; `#`
+mostra o nasconde la griglia.
+
+### Mouse e tastiera
+
+- Tasto destro su una cella per prenderne il colore.
+- Doppio clic o tasto destro su un campione per modificare quel colore.
+- `Cmd/Ctrl+C` o `Cmd/Ctrl+X` per copiare o tagliare la selezione.
+- `Cmd/Ctrl+V` per incollare e `Esc` per annullare.
+- Rotella del mouse per lo zoom dell'immagine ricalcata. Trascina con *Sposta*
+  per spostarla.
+
+## Struttura del progetto
+
+```
+main.js           processo principale Electron (finestra)
+src/index.html    markup dell'interfaccia
+src/style.css     stili
+src/js/palette.js palette Artkal e marche
+src/js/app.js     logica editor (tela, strumenti, template, storage, export)
+```
+
+`package.json` contiene la dipendenza di sviluppo Electron e lo script `start`.
+
+## Limiti noti
+
+- Interfaccia solo in italiano.
+- Nessun installer: l'app si avvia dai sorgenti con `npm start`.
+- Nessun test automatico; export/import e migrazioni si verificano a mano.
+- Lo stato è legato al profilo dell'app, quindi i backup sono l'unico formato
+  portabile.
+
+## Licenza
+
+[MIT](LICENSE) Copyright (c) 2026 saturnhati
