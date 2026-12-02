@@ -228,7 +228,7 @@
   function updateTraceInfo() {
     const el = document.getElementById('trace-info');
     if (!el) return;
-    if (!traceImg || !gw) { el.textContent = 'scala: —'; return; }
+    if (!traceImg || !gw) { el.textContent = 'scala: n/d'; return; }
     el.textContent = '1 px = ' + (traceScale / cell).toFixed(2) + ' celle';
   }
   function updateTraceUI() {
@@ -565,7 +565,7 @@
         const nm = document.createElement('span');
         nm.className = 'nm';
         nm.textContent = c.code + (c.name ? ' ' + c.name : '');
-        nm.title = c.code + ' — ' + (c.name || '') + (c.brand ? ' (' + c.brand + ')' : '');
+        nm.title = c.code + ' · ' + (c.name || '') + (c.brand ? ' (' + c.brand + ')' : '');
         s.appendChild(chip); s.appendChild(nm);
         s.addEventListener('click', () => { selectedColor = c.code; renderPalette(); });
         s.addEventListener('dblclick', () => openColorModal(c));
@@ -651,7 +651,7 @@
     const name = document.getElementById('doc-name');
     const size = document.getElementById('doc-size');
     if (!gw) {
-      kind.textContent = '—'; kind.style.display = 'none';
+      kind.textContent = 'n/d'; kind.style.display = 'none';
       name.value = ''; size.textContent = '';
       return;
     }
@@ -723,7 +723,7 @@
       if (d.sourceTemplateId) {
         const src = document.createElement('span');
         src.className = 'src';
-        src.textContent = 'da: ' + (templateNameById(d.sourceTemplateId) || '—');
+        src.textContent = 'da: ' + (templateNameById(d.sourceTemplateId) || 'n/d');
         wrap.appendChild(src);
       }
       const sz = document.createElement('span');
