@@ -3,6 +3,8 @@
   'use strict';
 
   const H = window.BEADPIX;
+  const I = H.i18n;
+  const tr = I.t;
   const { UNCOLORED, LOCKED, uid, line, templateGridToDesignGrid } = H.core;
   const store = H.createStore({
     storeKey: 'beadpix:v1',
@@ -77,7 +79,7 @@
 
   async function clearAll() {
     if (!gw) return;
-    if (!(await confirmValue('Svuotare tutto il disegno?'))) return;
+    if (!(await confirmValue(tr('confirm.clear')))) return;
     grid = grid.map(c => (c === LOCKED ? LOCKED : null));
     history.snapshot();
     draw();
@@ -125,8 +127,8 @@
   function updateTraceInfo() {
     const el = document.getElementById('trace-info');
     if (!el) return;
-    if (!traceImg || !gw) { el.textContent = 'scala: n/d'; return; }
-    el.textContent = '1 px = ' + (traceScale / cell).toFixed(2) + ' celle';
+    if (!traceImg || !gw) { el.textContent = tr('trace.infoNone'); return; }
+    el.textContent = tr('trace.infoCells', { n: (traceScale / cell).toFixed(2) });
   }
   function updateTraceUI() {
     const mv = document.getElementById('trace-move');
@@ -400,7 +402,7 @@
   let editingColor = null;
   function openColorModal(color) {
     editingColor = color || null;
-    document.getElementById('color-modal-title').textContent = color ? 'Modifica colore' : 'Nuovo colore';
+    document.getElementById('color-modal-title').textContent = tr(color ? 'color.editTitle' : 'color.newTitle');
     document.getElementById('color-code').value = color ? color.code : '';
     document.getElementById('color-name').value = color ? color.name : '';
     document.getElementById('color-hex').value = color ? color.hex : '#ff0000';
@@ -417,7 +419,7 @@
     sel.innerHTML = '';
     const first = document.createElement('option');
     first.value = includeAll ? 'all' : '';
-    first.textContent = includeAll ? 'Tutte' : 'Altro';
+    first.textContent = includeAll ? tr('brand.all') : tr('brand.other');
     sel.appendChild(first);
     (H.BRANDS || []).forEach(b => {
       const o = document.createElement('option');
@@ -434,7 +436,7 @@
     if (editingColor) {
       Object.assign(editingColor, { code, name, brand, hex });
     } else {
-      if (colorByCode(code)) { confirmValue('Codice già esistente.', true); return; }
+      if (colorByCode(code)) { confirmValue(tr('color.exists'), true); return; }
       state.colors.push({ code, name, brand, hex });
     }
     save(); renderPalette(); closeColorModal();
@@ -442,7 +444,7 @@
   document.getElementById('color-del').addEventListener('click', async () => {
     if (!editingColor) return;
     const used = grid.includes(editingColor.code);
-    if (used && !(await confirmValue('Questo colore è usato nel disegno corrente. Eliminare comunque?'))) return;
+    if (used && !(await confirmValue(tr('color.used')))) return;
     state.colors = state.colors.filter(c => c !== editingColor);
     if (selectedColor === editingColor.code) selectedColor = state.colors.length ? state.colors[0].code : null;
     save(); renderPalette(); draw(); closeColorModal();
@@ -473,19 +475,19 @@
     const name = document.getElementById('doc-name');
     const size = document.getElementById('doc-size');
     if (!gw) {
-      kind.textContent = 'n/d'; kind.style.display = 'none';
+      kind.textContent = tr('doc.none'); kind.style.display = 'none';
       name.value = ''; size.textContent = '';
       return;
     }
     kind.style.display = '';
-    kind.textContent = curType === 'template' ? 'TEMPLATE' : 'DESIGN';
+    kind.textContent = tr(curType === 'template' ? 'doc.template' : 'doc.design');
     name.value = curName;
     let dims = gw + ' × ' + gh;
     if (curType === 'design' && curId) {
       const d = state.designs.find(x => x.id === curId);
       if (d && d.sourceTemplateId) {
         const tn = templateNameById(d.sourceTemplateId);
-        if (tn) dims += ' · da: ' + tn;
+        if (tn) dims += tr('doc.from', { name: tn });
       }
     }
     size.textContent = dims;
@@ -501,14 +503,14 @@
     H.views.renderTemplateList(document.getElementById('template-list'), state.templates, { type: curType, id: curId }, {
       onOpen: function (t) { openCanvas('template', t.id, t.name, t.width, t.height, t.grid); },
       onUse: async function (t) {
-        const name = await promptValue('Nuovo design dal template', 'Nome del design', t.name);
+        const name = await promptValue(tr('template.newDesignTitle'), tr('template.designName'), t.name);
         if (name == null) return;
         const d = { id: uid(), name: name.trim() || t.name, width: t.width, height: t.height, grid: templateGridToDesignGrid(t.grid), sourceTemplateId: t.id };
         state.designs.push(d); save(); renderLists();
         openCanvas('design', d.id, d.name, d.width, d.height, d.grid);
       },
       onDelete: async function (t) {
-        if (!(await confirmValue('Eliminare il template "' + t.name + '"?'))) return;
+        if (!(await confirmValue(tr('template.delete', { name: t.name })))) return;
         state.templates = state.templates.filter(x => x.id !== t.id);
         save(); renderLists();
       }
@@ -517,11 +519,11 @@
     H.views.renderDesignList(document.getElementById('design-list'), state.designs, { type: curType, id: curId }, {
       onOpen: function (d) { openCanvas('design', d.id, d.name, d.width, d.height, d.grid); },
       onDelete: async function (d) {
-        if (!(await confirmValue('Eliminare il design "' + d.name + '"?'))) return;
+        if (!(await confirmValue(tr('design.delete', { name: d.name })))) return;
         state.designs = state.designs.filter(x => x.id !== d.id);
         save(); renderLists();
       },
-      sourceName: function (d) { return templateNameById(d.sourceTemplateId) || 'n/d'; }
+      sourceName: function (d) { return templateNameById(d.sourceTemplateId) || tr('list.none'); }
     });
   }
 
@@ -536,11 +538,11 @@
     const sel = document.getElementById('new-source');
     sel.innerHTML = '';
     const o = document.createElement('option');
-    o.value = 'blank'; o.textContent = 'Vuoto';
+    o.value = 'blank'; o.textContent = tr('source.blank');
     sel.appendChild(o);
     state.templates.forEach(t => {
       const o2 = document.createElement('option');
-      o2.value = t.id; o2.textContent = 'Template: ' + t.name;
+      o2.value = t.id; o2.textContent = tr('source.template', { name: t.name });
       sel.appendChild(o2);
     });
   }
@@ -559,7 +561,7 @@
       document.getElementById('new-source').value === 'blank' ? 'flex' : 'none';
   }
   function createNewDesign() {
-    const name = document.getElementById('new-name').value.trim() || 'design';
+    const name = document.getElementById('new-name').value.trim() || tr('design.defaultName');
     const src = document.getElementById('new-source').value;
     if (src === 'blank') {
       const w = Math.max(1, parseInt(document.getElementById('new-w').value, 10) || 29);
@@ -579,7 +581,7 @@
 
   function saveCurrent() {
     if (!gw) return;
-    const name = document.getElementById('doc-name').value.trim() || curName || 'senza nome';
+    const name = document.getElementById('doc-name').value.trim() || curName || tr('design.untitled');
     curName = name;
     if (curType === 'template' && curId) {
       const t = state.templates.find(x => x.id === curId);
@@ -599,7 +601,7 @@
 
   async function saveAsTemplate() {
     if (!gw) return;
-    const name = await promptValue('Salva come template', 'Nome del template', curName || 'template');
+    const name = await promptValue(tr('template.saveTitle'), tr('template.namePrompt'), curName || tr('template.defaultName'));
     if (name == null || !name.trim()) return;
     const t = { id: uid(), name: name.trim() || 'template', width: gw, height: gh, grid: grid.map(c => (c && c !== LOCKED) ? UNCOLORED : null) };
     state.templates.push(t); save(); renderLists();
@@ -619,7 +621,7 @@
     if (!rows.length && !uncolored) {
       const empty = document.createElement('p');
       empty.className = 'empty-note';
-      empty.textContent = 'Nessuna perlina.';
+      empty.textContent = tr('count.empty');
       box.appendChild(empty);
     }
     if (uncolored > 0) {
@@ -628,7 +630,7 @@
       const chip = document.createElement('span');
       chip.className = 'chip'; chip.style.background = renderer.cssToken('--uncolored');
       const n = document.createElement('span');
-      n.className = 'n'; n.textContent = 'Da colorare';
+      n.className = 'n'; n.textContent = tr('count.uncolored');
       const q = document.createElement('span');
       q.className = 'q'; q.textContent = uncolored;
       row.appendChild(chip); row.appendChild(n); row.appendChild(q);
@@ -671,17 +673,40 @@
       if (selectedColor && !colorByCode(selectedColor)) selectedColor = state.colors.length ? state.colors[0].code : null;
       draw();
     }, function () {
-      confirmValue('File non valido.', true);
+      confirmValue(tr('import.invalid'), true);
     });
+  }
+
+  /* ---------- language ---------- */
+  function refreshBrandFilter() {
+    const bf = document.getElementById('brand-filter');
+    populateBrandSelect(bf, true);
+    bf.value = selectedBrand;
+  }
+  function setLanguage(next) {
+    if (next === I.lang) return;
+    I.setLang(next);
+    I.apply(document);
+    renderTools();
+    renderPalette();
+    refreshBrandFilter();
+    renderLists();
+    updateDocHeader();
+    updateTraceInfo();
+    updateTraceUI();
+    const colorModal = document.getElementById('color-modal');
+    if (!colorModal.classList.contains('hidden')) {
+      document.getElementById('color-modal-title').textContent = tr(editingColor ? 'color.editTitle' : 'color.newTitle');
+    }
   }
 
   /* ---------- header buttons ---------- */
   function init() {
+    I.apply(document);
     renderTools();
     renderPalette();
+    refreshBrandFilter();
     const bf = document.getElementById('brand-filter');
-    populateBrandSelect(bf, true);
-    bf.value = selectedBrand;
     bf.addEventListener('change', () => { selectedBrand = bf.value; renderPalette(); });
     renderLists();
     draw();
@@ -726,6 +751,9 @@
     document.getElementById('trace-clear').addEventListener('click', () => { traceImg = null; traceMoveMode = false; updateTraceUI(); updateTraceInfo(); draw(); });
     document.getElementById('trace-opacity').addEventListener('input', (e) => { traceOpacity = e.target.value / 100; draw(); });
     updateTraceUI();
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
 
     canvas.addEventListener('wheel', (e) => {
       if (!traceImg || !gw) return;
@@ -761,7 +789,7 @@
     bindModal('confirm-modal', () => modals.settleConfirm(false));
 
     document.getElementById('tpl-ok').addEventListener('click', () => {
-      const name = document.getElementById('tpl-name').value.trim() || 'template';
+      const name = document.getElementById('tpl-name').value.trim() || tr('template.defaultName');
       const w = Math.max(1, parseInt(document.getElementById('tpl-w').value, 10) || 29);
       const h = Math.max(1, parseInt(document.getElementById('tpl-h').value, 10) || 29);
       document.getElementById('tpl-modal').classList.add('hidden');

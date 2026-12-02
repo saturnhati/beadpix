@@ -116,6 +116,26 @@ input[type="text"], input[type="number"], select {
 .doc .dim { color: var(--muted); font-size: 16px; }
 .actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
+.lang-switch {
+  display: flex;
+  flex: 0 0 auto;
+  border: 2px solid var(--border);
+  background: var(--panel);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.lang-switch button {
+  min-width: 38px;
+  padding: 3px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font-size: 16px;
+}
+.lang-switch button + button { border-left: 1px solid var(--border); }
+.lang-switch button:hover:not(:disabled) { color: var(--ink); border-color: transparent; }
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: #08120a; }
+
 /* ─── Layout ─── */
 .layout { flex: 1 1 auto; display: flex; min-height: 0; }
 

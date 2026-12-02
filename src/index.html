@@ -16,20 +16,24 @@
     </div>
     <div class="doc">
       <span id="doc-kind" class="badge">n/d</span>
-      <input id="doc-name" type="text" placeholder="nome progetto" spellcheck="false">
+      <input id="doc-name" type="text" placeholder="nome progetto" data-i18n-placeholder="doc.placeholder" spellcheck="false">
       <span id="doc-size" class="dim"></span>
     </div>
+    <div class="lang-switch" role="group" aria-label="Lingua" data-i18n-aria="lang.label">
+      <button type="button" data-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <div class="actions">
-      <button id="btn-new">Nuovo</button>
-      <button id="btn-save">Salva</button>
-      <button id="btn-save-template">Salva come template</button>
-      <button id="btn-count">Conteggio</button>
+      <button id="btn-new" data-i18n="btn.new">Nuovo</button>
+      <button id="btn-save" data-i18n="btn.save">Salva</button>
+      <button id="btn-save-template" data-i18n="btn.saveTemplate">Salva come template</button>
+      <button id="btn-count" data-i18n="btn.count">Conteggio</button>
       <button id="btn-png">PNG</button>
-      <button id="btn-import">Importa</button>
-      <button id="btn-export">Esporta</button>
-      <button id="btn-zoom-out" title="Zoom -">−</button>
-      <button id="btn-zoom-in" title="Zoom +">+</button>
-      <button id="btn-grid" title="Griglia">#</button>
+      <button id="btn-import" data-i18n="btn.import">Importa</button>
+      <button id="btn-export" data-i18n="btn.export">Esporta</button>
+      <button id="btn-zoom-out" title="Zoom -" data-i18n-title="btn.zoomOut">−</button>
+      <button id="btn-zoom-in" title="Zoom +" data-i18n-title="btn.zoomIn">+</button>
+      <button id="btn-grid" title="Griglia" data-i18n-title="btn.grid">#</button>
     </div>
   </header>
 
@@ -38,29 +42,29 @@
     <aside class="left">
       <div class="tools" id="tools"></div>
       <div class="trace-box">
-        <div class="trace-head">TRACING</div>
-        <button id="trace-load">Carica immagine</button>
+        <div class="trace-head" data-i18n="trace.head">TRACING</div>
+        <button id="trace-load" data-i18n="trace.load">Carica immagine</button>
         <input type="file" id="trace-file" accept="image/*" hidden>
         <div class="row">
-          <button id="trace-zoom-out" title="Riduci (passo fine)">−</button>
-          <button id="trace-zoom-in" title="Ingrandisci (passo fine)">+</button>
-          <button id="trace-1to1" title="1 pixel = 1 cella">1:1</button>
-          <button id="trace-fit" title="Adatta alla griglia">Adatta</button>
+          <button id="trace-zoom-out" title="Riduci (passo fine)" data-i18n-title="trace.zoomOut">−</button>
+          <button id="trace-zoom-in" title="Ingrandisci (passo fine)" data-i18n-title="trace.zoomIn">+</button>
+          <button id="trace-1to1" title="1 pixel = 1 cella" data-i18n-title="trace.oneToOne">1:1</button>
+          <button id="trace-fit" title="Adatta alla griglia" data-i18n-title="trace.fit" data-i18n="trace.fitShort">Adatta</button>
         </div>
-        <div class="trace-info" id="trace-info">scala: n/d</div>
+        <div class="trace-info" id="trace-info" data-i18n="trace.infoNone">scala: n/d</div>
         <div class="row">
-          <button id="trace-move" title="Sposta immagine (trascina sul canvas)">Sposta</button>
-          <button id="trace-toggle" title="Mostra/nascondi">●</button>
-          <button id="trace-clear" title="Rimuovi immagine">✕</button>
+          <button id="trace-move" title="Sposta immagine (trascina sul canvas)" data-i18n-title="trace.move" data-i18n="trace.moveShort">Sposta</button>
+          <button id="trace-toggle" title="Mostra/nascondi" data-i18n-title="trace.toggle">●</button>
+          <button id="trace-clear" title="Rimuovi immagine" data-i18n-title="trace.clear">✕</button>
         </div>
-        <label>Opacità <input type="range" id="trace-opacity" min="5" max="100" value="50"></label>
+        <label><span data-i18n="trace.opacity">Opacità</span> <input type="range" id="trace-opacity" min="5" max="100" value="50"></label>
       </div>
       <div class="palette-head">
-        <span>PERLINE</span>
-        <select id="brand-filter" title="Filtra per marca"></select>
-        <button id="btn-add-color" title="Aggiungi colore">+</button>
+        <span data-i18n="palette.head">PERLINE</span>
+        <select id="brand-filter" title="Filtra per marca" data-i18n-title="palette.filter"></select>
+        <button id="btn-add-color" title="Aggiungi colore" data-i18n-title="palette.add">+</button>
       </div>
-      <div class="mode-note hidden" id="mode-note">Template: penna = perlina · gomma = vuoto</div>
+      <div class="mode-note hidden" id="mode-note" data-i18n="mode.note">Template: penna = perlina · gomma = vuoto</div>
       <div class="palette" id="palette"></div>
     </aside>
 
@@ -68,20 +72,20 @@
       <div class="canvas-wrap" id="canvas-wrap">
         <canvas id="canvas"></canvas>
         <div class="canvas-empty" id="canvas-empty">
-          <p>CREA UN TEMPLATE O UN DESIGN</p>
-          <p class="canvas-empty-hint">(pulsanti + a destra)</p>
+          <p data-i18n="canvas.empty">CREA UN TEMPLATE O UN DESIGN</p>
+          <p class="canvas-empty-hint" data-i18n="canvas.emptyHint">(pulsanti + a destra)</p>
         </div>
       </div>
     </main>
 
     <aside class="right">
       <section>
-        <div class="sec-head">TEMPLATE <button id="btn-new-template">+</button></div>
-        <p class="hint">Clicca un template per modificarlo · ▸ per usarlo come nuovo design</p>
+        <div class="sec-head"><span data-i18n="list.template">TEMPLATE</span> <button id="btn-new-template">+</button></div>
+        <p class="hint" data-i18n="list.templateHint">Clicca un template per modificarlo · ▸ per usarlo come nuovo design</p>
         <div id="template-list" class="list"></div>
       </section>
       <section>
-        <div class="sec-head">DESIGN <button id="btn-new-design">+</button></div>
+        <div class="sec-head"><span data-i18n="list.design">DESIGN</span> <button id="btn-new-design">+</button></div>
         <div id="design-list" class="list"></div>
       </section>
     </aside>
@@ -91,18 +95,18 @@
   <!-- Modal colore -->
   <div class="overlay hidden" id="color-modal">
     <div class="modal">
-      <div class="modal-head"><h3 id="color-modal-title">Colore</h3><button class="x" data-close>✕</button></div>
-      <label>Codice</label>
+      <div class="modal-head"><h3 id="color-modal-title" data-i18n="modal.color">Colore</h3><button class="x" data-close>✕</button></div>
+      <label data-i18n="modal.code">Codice</label>
       <input id="color-code" type="text" placeholder="C01">
-      <label>Nome</label>
+      <label data-i18n="modal.name">Nome</label>
       <input id="color-name" type="text" placeholder="White">
-      <label>Marca</label>
+      <label data-i18n="modal.brand">Marca</label>
       <select id="color-brand"></select>
-      <label>Colore</label>
+      <label data-i18n="modal.colorLabel">Colore</label>
       <input id="color-hex" type="color">
       <div class="modal-actions">
-        <button id="color-del" class="danger">Elimina</button>
-        <button id="color-save" class="primary">Salva</button>
+        <button id="color-del" class="danger" data-i18n="btn.delete">Elimina</button>
+        <button id="color-save" class="primary" data-i18n="btn.save">Salva</button>
       </div>
     </div>
   </div>
@@ -110,20 +114,20 @@
   <!-- Modal nuovo design -->
   <div class="overlay hidden" id="new-modal">
     <div class="modal">
-      <div class="modal-head"><h3>Nuovo design</h3><button class="x" data-close>✕</button></div>
-      <label>Nome</label>
-      <input id="new-name" type="text" placeholder="nome design">
-      <label>Da</label>
+      <div class="modal-head"><h3 data-i18n="modal.newDesign">Nuovo design</h3><button class="x" data-close>✕</button></div>
+      <label data-i18n="modal.name">Nome</label>
+      <input id="new-name" type="text" placeholder="nome design" data-i18n-placeholder="modal.designName">
+      <label data-i18n="modal.from">Da</label>
       <select id="new-source"></select>
       <div id="new-dims">
-        <label>Larghezza (perline)</label>
+        <label data-i18n="modal.width">Larghezza (perline)</label>
         <input id="new-w" type="number" min="1" max="200" value="29">
-        <label>Altezza (perline)</label>
+        <label data-i18n="modal.height">Altezza (perline)</label>
         <input id="new-h" type="number" min="1" max="200" value="29">
       </div>
       <div class="modal-actions">
-        <button id="new-cancel" class="neutral">Annulla</button>
-        <button id="new-ok" class="primary">Crea</button>
+        <button id="new-cancel" class="neutral" data-i18n="btn.cancel">Annulla</button>
+        <button id="new-ok" class="primary" data-i18n="btn.create">Crea</button>
       </div>
     </div>
   </div>
@@ -131,7 +135,7 @@
   <!-- Modal conteggio -->
   <div class="overlay hidden" id="count-modal">
     <div class="modal">
-      <div class="modal-head"><h3>Conteggio perline</h3><button class="x" data-close>✕</button></div>
+      <div class="modal-head"><h3 data-i18n="modal.count">Conteggio perline</h3><button class="x" data-close>✕</button></div>
       <div id="count-list" class="count-list"></div>
     </div>
   </div>
@@ -139,16 +143,16 @@
   <!-- Modal nuovo template -->
   <div class="overlay hidden" id="tpl-modal">
     <div class="modal">
-      <div class="modal-head"><h3>Nuovo template</h3><button class="x" data-close>✕</button></div>
-      <label>Nome</label>
-      <input id="tpl-name" type="text" placeholder="nome template">
-      <label>Larghezza (perline)</label>
+      <div class="modal-head"><h3 data-i18n="modal.newTemplate">Nuovo template</h3><button class="x" data-close>✕</button></div>
+      <label data-i18n="modal.name">Nome</label>
+      <input id="tpl-name" type="text" placeholder="nome template" data-i18n-placeholder="modal.templateName">
+      <label data-i18n="modal.width">Larghezza (perline)</label>
       <input id="tpl-w" type="number" min="1" max="200" value="29">
-      <label>Altezza (perline)</label>
+      <label data-i18n="modal.height">Altezza (perline)</label>
       <input id="tpl-h" type="number" min="1" max="200" value="29">
       <div class="modal-actions">
-        <button id="tpl-cancel" class="neutral">Annulla</button>
-        <button id="tpl-ok" class="primary">Crea</button>
+        <button id="tpl-cancel" class="neutral" data-i18n="btn.cancel">Annulla</button>
+        <button id="tpl-ok" class="primary" data-i18n="btn.create">Crea</button>
       </div>
     </div>
   </div>
@@ -156,11 +160,11 @@
   <!-- Modal prompt generico -->
   <div class="overlay hidden" id="prompt-modal">
     <div class="modal">
-      <div class="modal-head"><h3 id="prompt-title">Titolo</h3><button class="x" data-close>✕</button></div>
+      <div class="modal-head"><h3 id="prompt-title" data-i18n="modal.prompt">Titolo</h3><button class="x" data-close>✕</button></div>
       <input id="prompt-input" type="text">
       <div class="modal-actions">
-        <button id="prompt-cancel" class="neutral">Annulla</button>
-        <button id="prompt-ok" class="primary">OK</button>
+        <button id="prompt-cancel" class="neutral" data-i18n="btn.cancel">Annulla</button>
+        <button id="prompt-ok" class="primary" data-i18n="btn.ok">OK</button>
       </div>
     </div>
   </div>
@@ -168,11 +172,11 @@
   <!-- Modal conferma -->
   <div class="overlay hidden" id="confirm-modal">
     <div class="modal">
-      <div class="modal-head"><h3>Conferma</h3><button class="x" data-close>✕</button></div>
+      <div class="modal-head"><h3 data-i18n="modal.confirm">Conferma</h3><button class="x" data-close>✕</button></div>
       <p id="confirm-message"></p>
       <div class="modal-actions">
-        <button id="confirm-cancel" class="neutral">Annulla</button>
-        <button id="confirm-ok" class="primary">OK</button>
+        <button id="confirm-cancel" class="neutral" data-i18n="btn.cancel">Annulla</button>
+        <button id="confirm-ok" class="primary" data-i18n="btn.ok">OK</button>
       </div>
     </div>
   </div>
@@ -180,9 +184,8 @@
   <!-- Desktop-only gate -->
   <section class="mobile-gate" aria-labelledby="mobile-gate-title">
     <img class="mobile-gate-icon" src="favicon.svg" alt="" width="64" height="64">
-    <h1 id="mobile-gate-title">BeadPix è per desktop</h1>
-    <p>L'editor usa tre pannelli e il mouse. Apri la demo da un computer, oppure allarga la finestra.</p>
-    <p class="mobile-gate-en" lang="en">BeadPix is a desktop editor. Open the demo on a computer.</p>
+    <h1 id="mobile-gate-title" data-i18n="gate.title">BeadPix è per desktop</h1>
+    <p data-i18n="gate.body">L'editor usa tre pannelli e il mouse. Apri la demo da un computer, oppure allarga la finestra.</p>
     <a class="mobile-gate-link" href="https://github.com/saturnhati/beadpix">GitHub</a>
   </section>
 
@@ -192,6 +195,7 @@
   <script src="js/history.js"></script>
   <script src="js/modals.js"></script>
   <script src="js/io.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/views.js"></script>
   <script src="js/renderer.js"></script>
   <script src="js/app.js"></script>

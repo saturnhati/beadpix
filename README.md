@@ -20,6 +20,8 @@ result as a PNG or a JSON backup.
   grid. Fit it to the grid or lock it to one image pixel per bead.
 - **Artkal C-series palette**: 48 colors with real hex values; add, edit or
   delete colors and filter the palette by brand.
+- **Italian and English UI**: the app follows the browser language and remembers
+  the choice; switch with the IT / EN buttons in the top bar.
 - **Bead count**: per-color totals plus the number of cells still to color.
 - **PNG export**: clean image without grid or tracing overlay.
 - **JSON backup**: export and re-import the full state (colors, templates,
@@ -123,6 +125,7 @@ src/js/store.js   localStorage and migrations
 src/js/history.js Undo/redo snapshots
 src/js/modals.js  Prompt and confirm modals
 src/js/io.js      JSON and PNG export/import
+src/js/i18n.js    Italian/English strings and language switch
 src/js/views.js   Toolbar, palette and list rendering
 src/js/renderer.js Canvas rendering
 src/js/app.js     Editor orchestration (state, events, actions)
@@ -142,13 +145,13 @@ npm run lint
 
 The Playwright tests run the web renderer against a local static server on port
 4174. They cover startup, drawing, undo/redo, flood fill, clearing, template →
-design, the legacy store migration, design/template linking, palette migration,
-JSON and PNG export, JSON import and invalid files. GitHub Actions runs lint and
-tests on every push and pull request.
+design, language detection and the IT/EN switch, the legacy store migration,
+design/template linking, palette migration, JSON and PNG export, JSON import and
+invalid files. GitHub Actions runs lint and tests on every push and pull
+request.
 
 ## Known limitations
 
-- The UI is Italian-only.
 - The macOS and Windows builds are unsigned, so the system may warn on first launch.
 - State is tied to the app profile, so backups are the only portable format.
 - `src/js/app.js` is still the orchestrator; the CSS class cleanup is pending.

@@ -21,6 +21,8 @@ Conti le perline necessarie ed esporti il risultato in PNG o in un backup JSON.
   o bloccala a un pixel immagine per perlina.
 - **Palette Artkal serie C**: 48 colori con hex reali; aggiungi, modifica o
   elimina colori e filtra la palette per marca.
+- **Interfaccia italiana e inglese**: l'app segue la lingua del browser e ricorda
+  la scelta; si cambia con i pulsanti IT / EN nella barra in alto.
 - **Conteggio perline**: totali per colore più le celle ancora da colorare.
 - **Export PNG**: immagine pulita, senza griglia né immagine di ricalco.
 - **Backup JSON**: esporta e reimporta l'intero stato (colori, template,
@@ -127,6 +129,7 @@ src/js/store.js   localStorage e migrazioni
 src/js/history.js snapshot undo/redo
 src/js/modals.js  modali prompt e conferme
 src/js/io.js      export/import JSON e PNG
+src/js/i18n.js    stringhe IT/EN e switch lingua
 src/js/views.js   rendering toolbar, palette e liste
 src/js/renderer.js rendering della tela
 src/js/app.js     orchestrazione editor (stato, eventi, azioni)
@@ -146,13 +149,12 @@ npm run lint
 
 I test Playwright usano il renderer web con un server statico locale sulla porta
 4174. Coprono avvio, disegno, undo/redo, riempimento, svuotamento, template →
-design, migrazione del vecchio store, collegamento design/template, migrazione
-palette, export JSON e PNG, import JSON e file non validi. GitHub Actions esegue
-lint e test a ogni push e pull request.
+design, rilevamento lingua e switch IT/EN, migrazione del vecchio store,
+collegamento design/template, migrazione palette, export JSON e PNG, import JSON
+e file non validi. GitHub Actions esegue lint e test a ogni push e pull request.
 
 ## Limiti noti
 
-- Interfaccia solo in italiano.
 - Le build macOS e Windows non sono firmate: il sistema può avvisare al primo avvio.
 - `src/js/app.js` resta l'orchestratore; resta la pulizia dei selettori CSS
   legacy.

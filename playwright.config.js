@@ -9,7 +9,8 @@ module.exports = defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL: 'http://127.0.0.1:4174',
-    trace: 'on-first-retry'
+    trace: 'on-first-retry',
+    locale: 'it-IT'
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } }
