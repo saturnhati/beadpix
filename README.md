@@ -39,7 +39,7 @@ only.
 
 Prebuilt apps are on the [latest release](https://github.com/saturnhati/beadpix/releases/latest).
 
-- **macOS**: `.dmg` for Apple Silicon or Intel. The app is not notarized; on first launch use right-click then Open, or allow it in System Settings > Privacy & Security.
+- **macOS**: `.dmg` for Apple Silicon or Intel. The app is not notarized. On first launch, open System Settings > Privacy & Security and choose Open Anyway. Or run `xattr -dr com.apple.quarantine /Applications/BeadPix.app` in Terminal.
 - **Windows**: `.exe` installer. SmartScreen may warn; choose More info then Run anyway.
 - **Linux**: `.AppImage`; make it executable with `chmod +x`.
 
