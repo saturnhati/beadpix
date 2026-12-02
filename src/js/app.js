@@ -99,6 +99,33 @@
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
 
+  /* ---------- theme tokens + bead rendering ---------- */
+  const tokenCache = {};
+  function cssToken(name) {
+    if (!tokenCache[name]) {
+      tokenCache[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    return tokenCache[name];
+  }
+  function beadFill(code) {
+    if (code === UNCOLORED) return cssToken('--uncolored');
+    const color = colorByCode(code);
+    return color ? color.hex : cssToken('--line');
+  }
+  function drawBead(px, py, fill) {
+    const gap = Math.max(1, Math.floor(cell * 0.08));
+    const size = Math.max(1, cell - gap * 2);
+    const radius = Math.max(1, size * 0.22);
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(px + gap, py + gap, size, size, radius);
+    } else {
+      ctx.rect(px + gap, py + gap, size, size);
+    }
+    ctx.fill();
+  }
+
   /* ---------- tools ---------- */
   const TOOLS = [
     { id: 'pencil', title: 'Penna', icon: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>' },
@@ -217,13 +244,13 @@
     if (!gw) {
       canvas.width = 520; canvas.height = 260;
       ctx.imageSmoothingEnabled = false;
-      ctx.fillStyle = '#f5f1e6';
+      ctx.fillStyle = cssToken('--canvas');
       ctx.fillRect(0, 0, 520, 260);
-      ctx.fillStyle = '#6f6e58';
-      ctx.font = '20px monospace';
+      ctx.fillStyle = cssToken('--muted');
+      ctx.font = '22px "VT323", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('CREA UN TEMPLATE O UN DESIGN', 260, 118);
-      ctx.fillText('(pulsanti + a destra)', 260, 148);
+      ctx.fillText('(pulsanti + a destra)', 260, 150);
       ctx.textAlign = 'left';
       return;
     }
@@ -239,18 +266,12 @@
       for (let x = 0; x < gw; x++) {
         const code = grid[y * gw + x];
         if (code && code !== LOCKED) {
-          if (code === UNCOLORED) {
-            ctx.fillStyle = '#ffffff';
-          } else {
-            const c = colorByCode(code);
-            ctx.fillStyle = c ? c.hex : '#cccccc';
-          }
-          ctx.fillRect(x * cell, y * cell, cell, cell);
+          drawBead(x * cell, y * cell, beadFill(code));
         }
       }
     }
     if (showGrid) {
-      ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+      ctx.strokeStyle = 'rgba(232, 241, 255, 0.10)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let y = 0; y < gh; y++) {
@@ -267,7 +288,7 @@
     }
     if (sel) {
       ctx.save();
-      ctx.strokeStyle = '#e5007a';
+      ctx.strokeStyle = cssToken('--accent-2');
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 4]);
       ctx.strokeRect(sel.x * cell, sel.y * cell, sel.w * cell, sel.h * cell);
@@ -278,8 +299,7 @@
       ctx.save();
       ctx.globalAlpha = 0.6;
       moveBuffer.forEach(b => {
-        ctx.fillStyle = (b.code === UNCOLORED) ? '#ffffff' : (colorByCode(b.code) ? colorByCode(b.code).hex : '#cccccc');
-        ctx.fillRect((b.sx + moveDX) * cell, (b.sy + moveDY) * cell, cell, cell);
+        drawBead((b.sx + moveDX) * cell, (b.sy + moveDY) * cell, beadFill(b.code));
       });
       ctx.restore();
     }
@@ -287,8 +307,7 @@
       ctx.save();
       ctx.globalAlpha = 0.6;
       clipboard.cells.forEach(c => {
-        ctx.fillStyle = (c.code === UNCOLORED) ? '#ffffff' : (colorByCode(c.code) ? colorByCode(c.code).hex : '#cccccc');
-        ctx.fillRect((pasteCell.x + c.dx) * cell, (pasteCell.y + c.dy) * cell, cell, cell);
+        drawBead((pasteCell.x + c.dx) * cell, (pasteCell.y + c.dy) * cell, beadFill(c.code));
       });
       ctx.restore();
     }
@@ -821,13 +840,16 @@
     const box = document.getElementById('count-list');
     box.innerHTML = '';
     if (!rows.length && !uncolored) {
-      box.innerHTML = '<p style="color:#6f6e58">Nessuna perlina.</p>';
+      const empty = document.createElement('p');
+      empty.className = 'empty-note';
+      empty.textContent = 'Nessuna perlina.';
+      box.appendChild(empty);
     }
     if (uncolored > 0) {
       const row = document.createElement('div');
       row.className = 'count-row';
       const chip = document.createElement('span');
-      chip.className = 'chip'; chip.style.background = '#ffffff';
+      chip.className = 'chip'; chip.style.background = cssToken('--uncolored');
       const n = document.createElement('span');
       n.className = 'n'; n.textContent = 'Da colorare';
       const q = document.createElement('span');
@@ -840,7 +862,7 @@
       const row = document.createElement('div');
       row.className = 'count-row';
       const chip = document.createElement('span');
-      chip.className = 'chip'; chip.style.background = c ? c.hex : '#ccc';
+      chip.className = 'chip'; chip.style.background = c ? c.hex : cssToken('--line');
       const n = document.createElement('span');
       n.className = 'n'; n.textContent = (c ? c.code + ' ' + c.name : r.code);
       const q = document.createElement('span');

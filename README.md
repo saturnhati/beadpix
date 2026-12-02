@@ -102,3 +102,5 @@ src/js/app.js     Editor logic (canvas, tools, templates, storage, export)
 ## License
 
 [MIT](LICENSE) Copyright (c) 2026 saturnhati
+
+Bundled fonts: VT323 and Press Start 2P, SIL Open Font License (see `src/fonts`).

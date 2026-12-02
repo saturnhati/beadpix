@@ -107,3 +107,5 @@ src/js/app.js     logica editor (tela, strumenti, template, storage, export)
 ## Licenza
 
 [MIT](LICENSE) Copyright (c) 2026 saturnhati
+
+Font inclusi: VT323 e Press Start 2P, SIL Open Font License (vedi `src/fonts`).
