@@ -113,17 +113,8 @@
     return color ? color.hex : cssToken('--line');
   }
   function drawBead(px, py, fill) {
-    const gap = Math.max(1, Math.floor(cell * 0.08));
-    const size = Math.max(1, cell - gap * 2);
-    const radius = Math.max(1, size * 0.22);
     ctx.fillStyle = fill;
-    ctx.beginPath();
-    if (typeof ctx.roundRect === 'function') {
-      ctx.roundRect(px + gap, py + gap, size, size, radius);
-    } else {
-      ctx.rect(px + gap, py + gap, size, size);
-    }
-    ctx.fill();
+    ctx.fillRect(px, py, cell, cell);
   }
 
   /* ---------- tools ---------- */
@@ -265,7 +256,7 @@
       }
     }
     if (showGrid) {
-      ctx.strokeStyle = 'rgba(232, 241, 255, 0.10)';
+      ctx.strokeStyle = 'rgba(232, 241, 255, 0.16)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let y = 0; y < gh; y++) {
