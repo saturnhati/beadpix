@@ -146,17 +146,16 @@ npm run lint
 
 I test Playwright usano il renderer web con un server statico locale sulla porta
 4174. Coprono avvio, disegno, undo/redo, riempimento, svuotamento, template →
-design, migrazione del vecchio
-store, collegamento design/template, migrazione palette, export JSON e PNG,
-import JSON e file non validi. GitHub Actions esegue lint e test a ogni push e
-pull request.
+design, migrazione del vecchio store, collegamento design/template, migrazione
+palette, export JSON e PNG, import JSON e file non validi. GitHub Actions esegue
+lint e test a ogni push e pull request.
 
 ## Limiti noti
 
 - Interfaccia solo in italiano.
 - Le build macOS e Windows non sono firmate: il sistema può avvisare al primo avvio.
-- `src/js/app.js` resta l'orchestratore; la separazione di viste/renderer e la
-  pulizia CSS sono ancora da fare.
+- `src/js/app.js` resta l'orchestratore; resta la pulizia dei selettori CSS
+  legacy.
 - Lo stato è legato al profilo dell'app, quindi i backup sono l'unico formato
   portabile.
 
