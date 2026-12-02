@@ -1,12 +1,18 @@
 {
   "name": "beadpix",
   "productName": "BeadPix",
+  "desktopName": "beadpix.desktop",
   "version": "1.0.0",
   "description": "Desktop pixel-art editor for fuse beads with templates, image tracing and a customizable Artkal palette.",
   "main": "main.js",
   "private": true,
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
   },
   "keywords": [
     "fuse-beads",
@@ -28,6 +34,67 @@
   "homepage": "https://github.com/saturnhati/beadpix#readme",
   "devDependencies": {
     "electron": "41.10.6",
+    "electron-builder": "26.18.0",
     "electron-reloader": "1.2.3"
+  },
+  "build": {
+    "appId": "com.saturnhati.beadpix",
+    "productName": "BeadPix",
+    "copyright": "Copyright (c) 2026 saturnhati",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "BeadPix ${version}"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "category": "Graphics",
+      "icon": "build/icons",
+      "syncDesktopName": true,
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64", "arm64"]
+        }
+      ]
+    }
   }
 }

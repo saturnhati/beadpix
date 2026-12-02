@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect x="96" y="96" width="832" height="832" rx="184" fill="#0d141e"/>
+  <rect x="96" y="96" width="832" height="832" rx="184" fill="none" stroke="#2a3b55" stroke-width="12"/>
+  <g fill="#c6ff3d" transform="translate(256 256) scale(16)">
+    <rect x="8" y="4" width="4" height="4"/>
+    <rect x="12" y="4" width="4" height="4"/>
+    <rect x="20" y="4" width="4" height="4"/>
+    <rect x="24" y="4" width="4" height="4"/>
+    <rect x="4" y="8" width="4" height="4"/>
+    <rect x="8" y="8" width="4" height="4"/>
+    <rect x="12" y="8" width="4" height="4"/>
+    <rect x="16" y="8" width="4" height="4"/>
+    <rect x="20" y="8" width="4" height="4"/>
+    <rect x="24" y="8" width="4" height="4"/>
+    <rect x="4" y="12" width="4" height="4"/>
+    <rect x="8" y="12" width="4" height="4"/>
+    <rect x="12" y="12" width="4" height="4"/>
+    <rect x="16" y="12" width="4" height="4"/>
+    <rect x="20" y="12" width="4" height="4"/>
+    <rect x="24" y="12" width="4" height="4"/>
+    <rect x="8" y="16" width="4" height="4"/>
+    <rect x="12" y="16" width="4" height="4"/>
+    <rect x="16" y="16" width="4" height="4"/>
+    <rect x="20" y="16" width="4" height="4"/>
+    <rect x="12" y="20" width="4" height="4"/>
+    <rect x="16" y="20" width="4" height="4"/>
+    <rect x="16" y="24" width="4" height="4"/>
+  </g>
+</svg>

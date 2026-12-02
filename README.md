@@ -35,6 +35,14 @@ BeadPix is an independent project, not affiliated with or endorsed by Hama,
 Malte Haaning Plastic A/S, Artkal or Perler. Brand names describe compatibility
 only.
 
+## Download
+
+Prebuilt apps are on the [latest release](https://github.com/saturnhati/beadpix/releases/latest).
+
+- **macOS**: `.dmg` for Apple Silicon or Intel. The app is not notarized; on first launch use right-click then Open, or allow it in System Settings > Privacy & Security.
+- **Windows**: `.exe` installer. SmartScreen may warn; choose More info then Run anyway.
+- **Linux**: `.AppImage`; make it executable with `chmod +x`.
+
 ## Requirements
 
 - Node.js 22.12+ (Electron 41)
@@ -51,6 +59,16 @@ npm start
 ```
 
 `npm start` runs `electron .`; there is no build step and no bundler.
+
+## Building
+
+```bash
+npm run dist:mac
+npm run dist:win
+npm run dist:linux
+```
+
+Installers and archives are written to `dist/`. The macOS and Windows builds are unsigned.
 
 ## Where your work is stored
 
@@ -101,12 +119,13 @@ src/js/palette.js Artkal palette and brands
 src/js/app.js     Editor logic (canvas, tools, templates, storage, export)
 ```
 
-`package.json` contains the Electron dev dependency and the `start` script.
+`package.json` contains the Electron dev dependencies, the build configuration
+and the `start` script.
 
 ## Known limitations
 
 - The UI is Italian-only.
-- No installer yet: the app runs from source with `npm start`.
+- The macOS and Windows builds are unsigned, so the system may warn on first launch.
 - No automated tests; export/import and migrations are checked manually.
 - State is tied to the app profile, so backups are the only portable format.
 
