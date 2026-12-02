@@ -116,8 +116,8 @@
   async function clearAll() {
     if (!gw) return;
     if (!(await confirmValue('Svuotare tutto il disegno?'))) return;
-    history.snapshot();
     grid = grid.map(c => (c === LOCKED ? LOCKED : null));
+    history.snapshot();
     draw();
   }
 
@@ -303,7 +303,6 @@
   canvas.addEventListener('mousedown', (e) => {
     if (!gw) return;
     if (pasting && e.button === 0) {
-      history.snapshot();
       clipboard.cells.forEach(c => {
         const dx = pasteCell.x + c.dx, dy = pasteCell.y + c.dy;
         if (dx >= 0 && dy >= 0 && dx < gw && dy < gh && grid[dy * gw + dx] !== LOCKED) {
@@ -311,6 +310,7 @@
         }
       });
       pasting = false;
+      history.snapshot();
       draw();
       return;
     }
@@ -325,7 +325,6 @@
 
     if (selectedTool === 'select') {
       if (sel && x >= sel.x && x < sel.x + sel.w && y >= sel.y && y < sel.y + sel.h) {
-        history.snapshot();
         moveBuffer = [];
         for (let yy = sel.y; yy < sel.y + sel.h; yy++) {
           for (let xx = sel.x; xx < sel.x + sel.w; xx++) {
@@ -351,14 +350,13 @@
 
     if (selectedTool === 'fill') {
       if (getCell(x, y) === LOCKED) return;
-      history.snapshot();
       floodFill(x, y, isTemplateMode() ? UNCOLORED : selectedColor);
+      history.snapshot();
       draw();
       return;
     }
     if (selectedTool === 'picker') { pick(e); return; }
 
-    history.snapshot();
     painting = true;
     lastCell = { x, y };
     applyToCell(x, y);
@@ -420,8 +418,10 @@
         }
       });
       moving = false; moveBuffer = null; sel = null;
+      history.snapshot();
       draw();
     }
+    if (painting) history.snapshot();
     panning = false;
     painting = false;
     lastCell = null;
@@ -452,13 +452,13 @@
   function cutSelection() {
     if (!sel || !gw) return;
     copySelection();
-    history.snapshot();
     for (let yy = sel.y; yy < sel.y + sel.h; yy++) {
       for (let xx = sel.x; xx < sel.x + sel.w; xx++) {
         if (grid[yy * gw + xx] !== LOCKED) grid[yy * gw + xx] = null;
       }
     }
     sel = null;
+    history.snapshot();
     draw();
   }
   function startPaste() {

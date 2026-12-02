@@ -13,7 +13,7 @@ async function savedGrid(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('beadpix:v1')).designs[0].grid);
 }
 
-test('draws, saves and undoes a bead', async ({ page }) => {
+test('draws, saves, undoes and redoes a bead', async ({ page }) => {
   await page.goto('/');
   await newDesign(page, 'editor-test');
 
@@ -28,6 +28,53 @@ test('draws, saves and undoes a bead', async ({ page }) => {
   await page.locator('#tools button[title="Annulla"]').click();
   await page.locator('#btn-save').click();
   expect((await savedGrid(page))[0]).toBeNull();
+
+  await page.locator('#tools button[title="Ripeti"]').click();
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page))[0]).toBeTruthy();
+});
+
+test('undoes and redoes a flood fill', async ({ page }) => {
+  await page.goto('/');
+  await newDesign(page, 'fill-test');
+
+  await page.locator('#tools button[title="Riempi"]').click();
+  const box = await page.locator('#canvas').boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page)).every(Boolean)).toBe(true);
+
+  await page.locator('#tools button[title="Annulla"]').click();
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page)).every((cell) => cell === null)).toBe(true);
+
+  await page.locator('#tools button[title="Ripeti"]').click();
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page)).every(Boolean)).toBe(true);
+});
+
+test('undoes and redoes clearing the grid', async ({ page }) => {
+  await page.goto('/');
+  await newDesign(page, 'clear-test');
+
+  const box = await page.locator('#canvas').boundingBox();
+  const cell = box.width / 5;
+  await page.mouse.click(box.x + cell * 0.5, box.y + cell * 0.5);
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page))[0]).toBeTruthy();
+
+  await page.locator('#tools button[title="Svuota tutto"]').click();
+  await page.locator('#confirm-ok').click();
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page)).every((cell) => cell === null)).toBe(true);
+
+  await page.locator('#tools button[title="Annulla"]').click();
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page))[0]).toBeTruthy();
+
+  await page.locator('#tools button[title="Ripeti"]').click();
+  await page.locator('#btn-save').click();
+  expect((await savedGrid(page)).every((cell) => cell === null)).toBe(true);
 });
 
 test('creates a design from a template', async ({ page }) => {

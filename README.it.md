@@ -143,7 +143,8 @@ npm run lint
 ```
 
 I test Playwright usano il renderer web con un server statico locale sulla porta
-4174. Coprono avvio, disegno e undo, template → design, migrazione del vecchio
+4174. Coprono avvio, disegno, undo/redo, riempimento, svuotamento, template →
+design, migrazione del vecchio
 store, collegamento design/template, migrazione palette, export JSON e PNG,
 import JSON e file non validi. GitHub Actions esegue lint e test a ogni push e
 pull request.
