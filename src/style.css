@@ -306,6 +306,7 @@ canvas { image-rendering: pixelated; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }
 .modal-head h3 { margin: 0; font-size: 21px; letter-spacing: 1px; }
 .modal-head .x { font-size: 16px; padding: 0 8px; }
+.modal > p { margin: 0; }
 .modal label { font-size: 15px; color: var(--muted); }
 .modal input[type="color"] { width: 100%; height: 44px; border: 2px solid var(--border); padding: 2px; background: var(--surface); }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
