@@ -240,20 +240,14 @@
     if (tg) tg.textContent = traceVisible ? '●' : '○';
     canvas.style.cursor = (traceMoveMode && traceImg) ? 'move' : 'crosshair';
   }
+  function showEmptyState(visible) {
+    const empty = document.getElementById('canvas-empty');
+    if (empty) empty.classList.toggle('hidden', !visible);
+    canvas.classList.toggle('hidden', visible);
+  }
   function draw() {
-    if (!gw) {
-      canvas.width = 520; canvas.height = 260;
-      ctx.imageSmoothingEnabled = false;
-      ctx.fillStyle = cssToken('--canvas');
-      ctx.fillRect(0, 0, 520, 260);
-      ctx.fillStyle = cssToken('--muted');
-      ctx.font = '22px "VT323", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('CREA UN TEMPLATE O UN DESIGN', 260, 118);
-      ctx.fillText('(pulsanti + a destra)', 260, 150);
-      ctx.textAlign = 'left';
-      return;
-    }
+    showEmptyState(!gw);
+    if (!gw) return;
     resizeCanvas();
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
