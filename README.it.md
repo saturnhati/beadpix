@@ -40,7 +40,7 @@ compatibilità.
 
 Le app pronte sono nella [release più recente](https://github.com/saturnhati/beadpix/releases/latest).
 
-- **macOS**: `.dmg` per Apple Silicon o Intel. L'app non è notarizzata. Al primo avvio apri Impostazioni di Sistema > Privacy e sicurezza e scegli Apri comunque. Oppure esegui `xattr -dr com.apple.quarantine /Applications/BeadPix.app` nel Terminale.
+- **macOS**: `.zip` per Apple Silicon o Intel. Scompattalo, trascina `BeadPix.app` in Applicazioni, poi consentila in Impostazioni di Sistema > Privacy e sicurezza. Lo ZIP include `README.txt` con tutti i passaggi.
 - **Windows**: installer `.exe`. SmartScreen può avvisare; scegli Ulteriori informazioni poi Esegui comunque.
 - **Linux**: `.AppImage`; rendilo eseguibile con `chmod +x`.
 

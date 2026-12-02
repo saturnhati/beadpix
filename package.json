@@ -9,8 +9,8 @@
   "scripts": {
     "start": "electron .",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder",
-    "dist:mac": "electron-builder --mac",
+    "dist": "electron-builder && node scripts/add-readme-to-zip.js",
+    "dist:mac": "electron-builder --mac && node scripts/add-readme-to-zip.js",
     "dist:win": "electron-builder --win",
     "dist:linux": "electron-builder --linux"
   },
@@ -58,17 +58,10 @@
       "identity": "-",
       "target": [
         {
-          "target": "dmg",
-          "arch": ["arm64", "x64"]
-        },
-        {
           "target": "zip",
           "arch": ["arm64", "x64"]
         }
       ]
-    },
-    "dmg": {
-      "title": "BeadPix ${version}"
     },
     "win": {
       "icon": "build/icon.ico",
