@@ -127,7 +127,9 @@ src/js/store.js   localStorage e migrazioni
 src/js/history.js snapshot undo/redo
 src/js/modals.js  modali prompt e conferme
 src/js/io.js      export/import JSON e PNG
-src/js/app.js     orchestrazione editor (tela, strumenti, template)
+src/js/views.js   rendering toolbar, palette e liste
+src/js/renderer.js rendering della tela
+src/js/app.js     orchestrazione editor (stato, eventi, azioni)
 ```
 
 `package.json` contiene le dipendenze di sviluppo Electron, la configurazione

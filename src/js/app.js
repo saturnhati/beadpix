@@ -58,51 +58,13 @@
 
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
-
-  /* ---------- theme tokens + bead rendering ---------- */
-  const tokenCache = {};
-  function cssToken(name) {
-    if (!tokenCache[name]) {
-      tokenCache[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    }
-    return tokenCache[name];
-  }
-  function beadFill(code) {
-    if (code === UNCOLORED) return cssToken('--uncolored');
-    const color = colorByCode(code);
-    return color ? color.hex : cssToken('--line');
-  }
-  function drawBead(px, py, fill) {
-    ctx.fillStyle = fill;
-    ctx.fillRect(px, py, cell, cell);
-  }
+  const renderer = H.createRenderer({ canvas: canvas, ctx: ctx, colorFor: colorByCode });
 
   /* ---------- tools ---------- */
-  const TOOLS = [
-    { id: 'pencil', title: 'Penna', icon: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>' },
-    { id: 'eraser', title: 'Gomma', icon: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>' },
-    { id: 'select', title: 'Seleziona e sposta', icon: '<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 3"/><path d="M12 9v6M9 12h6"/>' },
-    { id: 'fill', title: 'Riempi', icon: '<path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/>' },
-    { id: 'picker', title: 'Contagocce', icon: '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>' },
-    { id: 'undo', title: 'Annulla', icon: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>' },
-    { id: 'redo', title: 'Ripeti', icon: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/>' },
-    { id: 'clear', title: 'Svuota tutto', icon: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>' }
-  ];
-
-  const SVG_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-
   function renderTools() {
-    const box = document.getElementById('tools');
-    box.innerHTML = '';
-    TOOLS.forEach(t => {
-      const b = document.createElement('button');
-      b.className = 'tool' + (selectedTool === t.id ? ' active' : '');
-      b.innerHTML = '<svg ' + SVG_ATTRS + '>' + t.icon + '</svg>';
-      b.title = t.title;
-      b.addEventListener('click', () => { selectTool(t.id); });
-      box.appendChild(b);
-    });
+    H.views.renderTools(document.getElementById('tools'), selectedTool, selectTool);
   }
+
   function selectTool(id) {
     if (id === 'undo') { history.undo(); return; }
     if (id === 'redo') { history.redo(); return; }
@@ -122,10 +84,6 @@
   }
 
   /* ---------- canvas ---------- */
-  function resizeCanvas() {
-    canvas.width = gw * cell;
-    canvas.height = gh * cell;
-  }
   function baseFit() {
     const wrap = document.getElementById('canvas-wrap');
     const availW = Math.max(60, wrap.clientWidth - 32);
@@ -185,63 +143,22 @@
   function draw() {
     showEmptyState(!gw);
     if (!gw) return;
-    resizeCanvas();
-    ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (traceImg && traceVisible) {
-      ctx.globalAlpha = traceOpacity;
-      ctx.drawImage(traceImg, traceX, traceY, traceImg.naturalWidth * traceScale, traceImg.naturalHeight * traceScale);
-      ctx.globalAlpha = 1;
-    }
-    for (let y = 0; y < gh; y++) {
-      for (let x = 0; x < gw; x++) {
-        const code = grid[y * gw + x];
-        if (code && code !== LOCKED) {
-          drawBead(x * cell, y * cell, beadFill(code));
-        }
-      }
-    }
-    if (showGrid) {
-      ctx.strokeStyle = 'rgba(232, 241, 255, 0.16)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let y = 0; y < gh; y++) {
-        for (let x = 0; x < gw; x++) {
-          if (grid[y * gw + x] === LOCKED) continue;
-          const px = x * cell + 0.5, py = y * cell + 0.5;
-          ctx.moveTo(px, py); ctx.lineTo(px + cell, py);
-          ctx.moveTo(px, py + cell); ctx.lineTo(px + cell, py + cell);
-          ctx.moveTo(px, py); ctx.lineTo(px, py + cell);
-          ctx.moveTo(px + cell, py); ctx.lineTo(px + cell, py + cell);
-        }
-      }
-      ctx.stroke();
-    }
-    if (sel) {
-      ctx.save();
-      ctx.strokeStyle = cssToken('--accent-2');
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 4]);
-      ctx.strokeRect(sel.x * cell, sel.y * cell, sel.w * cell, sel.h * cell);
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
-    if (moving && moveBuffer) {
-      ctx.save();
-      ctx.globalAlpha = 0.6;
-      moveBuffer.forEach(b => {
-        drawBead((b.sx + moveDX) * cell, (b.sy + moveDY) * cell, beadFill(b.code));
-      });
-      ctx.restore();
-    }
-    if (pasting && clipboard) {
-      ctx.save();
-      ctx.globalAlpha = 0.6;
-      clipboard.cells.forEach(c => {
-        drawBead((pasteCell.x + c.dx) * cell, (pasteCell.y + c.dy) * cell, beadFill(c.code));
-      });
-      ctx.restore();
-    }
+    renderer.draw({
+      grid: grid,
+      gw: gw,
+      gh: gh,
+      cell: cell,
+      trace: { img: traceImg, visible: traceVisible, opacity: traceOpacity, x: traceX, y: traceY, scale: traceScale },
+      showGrid: showGrid,
+      selection: sel,
+      moving: moving,
+      moveBuffer: moveBuffer,
+      moveDX: moveDX,
+      moveDY: moveDY,
+      pasting: pasting,
+      clipboard: clipboard,
+      pasteCell: pasteCell
+    });
   }
 
   function cellFromEvent(e) {
@@ -473,26 +390,10 @@
 
   /* ---------- palette ---------- */
   function renderPalette() {
-    const box = document.getElementById('palette');
-    box.innerHTML = '';
-    state.colors
-      .filter(c => selectedBrand === 'all' || c.brand === selectedBrand)
-      .forEach(c => {
-        const s = document.createElement('div');
-        s.className = 'swatch' + (c.code === selectedColor ? ' selected' : '');
-        const chip = document.createElement('span');
-        chip.className = 'chip';
-        chip.style.background = c.hex;
-        const nm = document.createElement('span');
-        nm.className = 'nm';
-        nm.textContent = c.code + (c.name ? ' ' + c.name : '');
-        nm.title = c.code + ' · ' + (c.name || '') + (c.brand ? ' (' + c.brand + ')' : '');
-        s.appendChild(chip); s.appendChild(nm);
-        s.addEventListener('click', () => { selectedColor = c.code; renderPalette(); });
-        s.addEventListener('dblclick', () => openColorModal(c));
-        s.addEventListener('contextmenu', (e) => { e.preventDefault(); openColorModal(c); });
-        box.appendChild(s);
-      });
+    H.views.renderPalette(document.getElementById('palette'), state.colors, selectedBrand, selectedColor, {
+      onSelect: function (code) { selectedColor = code; renderPalette(); },
+      onEdit: function (color) { openColorModal(color); }
+    });
   }
 
   /* ---------- color modal ---------- */
@@ -597,64 +498,30 @@
   }
 
   function renderLists() {
-    const tl = document.getElementById('template-list');
-    tl.innerHTML = '';
-    state.templates.forEach(t => {
-      const it = document.createElement('div');
-      it.className = 'item' + (curType === 'template' && curId === t.id ? ' active' : '');
-      const nm = document.createElement('span');
-      nm.className = 'nm'; nm.textContent = t.name; nm.title = 'Modifica';
-      nm.addEventListener('click', () => openCanvas('template', t.id, t.name, t.width, t.height, t.grid));
-      const sz = document.createElement('span');
-      sz.className = 'sz'; sz.textContent = t.width + '×' + t.height;
-      const use = document.createElement('button');
-      use.textContent = '▸'; use.title = 'Nuovo design da questo';
-      use.addEventListener('click', async () => {
+    H.views.renderTemplateList(document.getElementById('template-list'), state.templates, { type: curType, id: curId }, {
+      onOpen: function (t) { openCanvas('template', t.id, t.name, t.width, t.height, t.grid); },
+      onUse: async function (t) {
         const name = await promptValue('Nuovo design dal template', 'Nome del design', t.name);
         if (name == null) return;
         const d = { id: uid(), name: name.trim() || t.name, width: t.width, height: t.height, grid: templateGridToDesignGrid(t.grid), sourceTemplateId: t.id };
         state.designs.push(d); save(); renderLists();
         openCanvas('design', d.id, d.name, d.width, d.height, d.grid);
-      });
-      const del = document.createElement('button');
-      del.textContent = '✕'; del.title = 'Elimina';
-      del.addEventListener('click', async () => {
+      },
+      onDelete: async function (t) {
         if (!(await confirmValue('Eliminare il template "' + t.name + '"?'))) return;
         state.templates = state.templates.filter(x => x.id !== t.id);
         save(); renderLists();
-      });
-      it.appendChild(nm); it.appendChild(sz); it.appendChild(use); it.appendChild(del);
-      tl.appendChild(it);
+      }
     });
 
-    const dl = document.getElementById('design-list');
-    dl.innerHTML = '';
-    state.designs.forEach(d => {
-      const it = document.createElement('div');
-      it.className = 'item' + (curType === 'design' && curId === d.id ? ' active' : '');
-      const wrap = document.createElement('div');
-      wrap.className = 'nm-wrap';
-      const nm = document.createElement('span');
-      nm.className = 'nm'; nm.textContent = d.name; nm.title = 'Apri';
-      nm.addEventListener('click', () => openCanvas('design', d.id, d.name, d.width, d.height, d.grid));
-      wrap.appendChild(nm);
-      if (d.sourceTemplateId) {
-        const src = document.createElement('span');
-        src.className = 'src';
-        src.textContent = 'da: ' + (templateNameById(d.sourceTemplateId) || 'n/d');
-        wrap.appendChild(src);
-      }
-      const sz = document.createElement('span');
-      sz.className = 'sz'; sz.textContent = d.width + '×' + d.height;
-      const del = document.createElement('button');
-      del.textContent = '✕'; del.title = 'Elimina';
-      del.addEventListener('click', async () => {
+    H.views.renderDesignList(document.getElementById('design-list'), state.designs, { type: curType, id: curId }, {
+      onOpen: function (d) { openCanvas('design', d.id, d.name, d.width, d.height, d.grid); },
+      onDelete: async function (d) {
         if (!(await confirmValue('Eliminare il design "' + d.name + '"?'))) return;
         state.designs = state.designs.filter(x => x.id !== d.id);
         save(); renderLists();
-      });
-      it.appendChild(wrap); it.appendChild(sz); it.appendChild(del);
-      dl.appendChild(it);
+      },
+      sourceName: function (d) { return templateNameById(d.sourceTemplateId) || 'n/d'; }
     });
   }
 
@@ -759,7 +626,7 @@
       const row = document.createElement('div');
       row.className = 'count-row';
       const chip = document.createElement('span');
-      chip.className = 'chip'; chip.style.background = cssToken('--uncolored');
+      chip.className = 'chip'; chip.style.background = renderer.cssToken('--uncolored');
       const n = document.createElement('span');
       n.className = 'n'; n.textContent = 'Da colorare';
       const q = document.createElement('span');
@@ -772,7 +639,7 @@
       const row = document.createElement('div');
       row.className = 'count-row';
       const chip = document.createElement('span');
-      chip.className = 'chip'; chip.style.background = c ? c.hex : cssToken('--line');
+      chip.className = 'chip'; chip.style.background = c ? c.hex : renderer.cssToken('--line');
       const n = document.createElement('span');
       n.className = 'n'; n.textContent = (c ? c.code + ' ' + c.name : r.code);
       const q = document.createElement('span');
