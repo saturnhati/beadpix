@@ -2,85 +2,32 @@
 (function () {
   'use strict';
 
-  const STORE_KEY = 'beadpix:v1';
-  const LEGACY_STORE_KEY = 'hama-editor:v1';
   const H = window.BEADPIX;
-  const UNCOLORED = '@';
-  const LOCKED = '#';
+  const { UNCOLORED, LOCKED, uid, line, templateGridToDesignGrid } = H.core;
+  const store = H.createStore({
+    storeKey: 'beadpix:v1',
+    legacyKey: 'hama-editor:v1',
+    defaults: H.DEFAULT_COLORS
+  });
+  const modals = H.createModals();
+  const io = H.createIO();
+  const promptValue = modals.promptValue;
+  const confirmValue = modals.confirmValue;
 
   /* ---------- state ---------- */
-  function migrateLegacyStore() {
-    if (localStorage.getItem(STORE_KEY)) return;
-    const legacy = localStorage.getItem(LEGACY_STORE_KEY);
-    if (legacy) localStorage.setItem(STORE_KEY, legacy);
-  }
-  function load() {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return null;
-  }
   function save() {
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    store.save(state);
   }
 
-  migrateLegacyStore();
-  let state = load();
+  store.migrateLegacyStore();
+  let state = store.load();
   if (!state || !Array.isArray(state.colors) || !state.colors.length) {
-    state = {
-      colors: H.DEFAULT_COLORS.map(c => Object.assign({}, c)),
-      templates: [],
-      designs: []
-    };
+    state = store.seed();
     save();
   }
-  if (!state.sourceMigrated) {
-    if (state.templates.length === 1) {
-      const t = state.templates[0];
-      state.designs.forEach(d => { if (!d.sourceTemplateId) d.sourceTemplateId = t.id; });
-    }
-    state.sourceMigrated = true;
-    save();
-  }
-  if (!state.colorsMigrated3) {
-    state.colors = H.DEFAULT_COLORS.map(c => Object.assign({}, c));
-    state.colorsMigrated3 = true;
-    save();
-  }
+  store.normalize(state, save);
 
   function colorByCode(code) { return state.colors.find(c => c.code === code); }
-  function uid() { return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
-
-  let promptResolve = null;
-  let confirmResolve = null;
-  function promptValue(title, placeholder, value) {
-    return new Promise(res => {
-      promptResolve = res;
-      document.getElementById('prompt-title').textContent = title;
-      const inp = document.getElementById('prompt-input');
-      inp.placeholder = placeholder || '';
-      inp.value = value || '';
-      document.getElementById('prompt-modal').classList.remove('hidden');
-      inp.focus();
-    });
-  }
-  function settlePrompt(v) {
-    document.getElementById('prompt-modal').classList.add('hidden');
-    if (promptResolve) { promptResolve(v); promptResolve = null; }
-  }
-  function confirmValue(message, onlyOk) {
-    return new Promise(res => {
-      confirmResolve = res;
-      document.getElementById('confirm-message').textContent = message;
-      document.getElementById('confirm-cancel').style.display = onlyOk ? 'none' : '';
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    });
-  }
-  function settleConfirm(v) {
-    document.getElementById('confirm-modal').classList.add('hidden');
-    if (confirmResolve) { confirmResolve(v); confirmResolve = null; }
-  }
 
   /* ---------- current canvas ---------- */
   let grid = [];
@@ -102,6 +49,12 @@
   let traceOpacity = 0.5;
   let traceVisible = true;
   let traceMoveMode = false;
+
+  const history = H.createHistory({
+    getGrid: () => grid,
+    setGrid: (next) => { grid = next; },
+    draw: () => draw()
+  });
 
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
@@ -151,8 +104,8 @@
     });
   }
   function selectTool(id) {
-    if (id === 'undo') { undo(); return; }
-    if (id === 'redo') { redo(); return; }
+    if (id === 'undo') { history.undo(); return; }
+    if (id === 'redo') { history.redo(); return; }
     if (id === 'clear') { clearAll(); return; }
     if (id !== 'select') { sel = null; selecting = false; moving = false; moveBuffer = null; }
     selectedTool = id;
@@ -160,24 +113,10 @@
     draw();
   }
 
-  /* ---------- history ---------- */
-  let history = [];
-  let histIdx = -1;
-  function snapshot() {
-    history = history.slice(0, histIdx + 1);
-    history.push(grid.slice());
-    histIdx++;
-  }
-  function undo() {
-    if (histIdx > 0) { histIdx--; grid = history[histIdx].slice(); draw(); }
-  }
-  function redo() {
-    if (histIdx < history.length - 1) { histIdx++; grid = history[histIdx].slice(); draw(); }
-  }
   async function clearAll() {
     if (!gw) return;
     if (!(await confirmValue('Svuotare tutto il disegno?'))) return;
-    snapshot();
+    history.snapshot();
     grid = grid.map(c => (c === LOCKED ? LOCKED : null));
     draw();
   }
@@ -337,21 +276,6 @@
     }
   }
 
-  function line(x0, y0, x1, y1) {
-    const pts = [];
-    let dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
-    const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
-    let err = dx - dy;
-    while (true) {
-      pts.push([x0, y0]);
-      if (x0 === x1 && y0 === y1) break;
-      const e2 = 2 * err;
-      if (e2 > -dy) { err -= dy; x0 += sx; }
-      if (e2 < dx) { err += dx; y0 += sy; }
-    }
-    return pts;
-  }
-
   /* ---------- painting ---------- */
   let painting = false;
   let lastCell = null;
@@ -379,7 +303,7 @@
   canvas.addEventListener('mousedown', (e) => {
     if (!gw) return;
     if (pasting && e.button === 0) {
-      snapshot();
+      history.snapshot();
       clipboard.cells.forEach(c => {
         const dx = pasteCell.x + c.dx, dy = pasteCell.y + c.dy;
         if (dx >= 0 && dy >= 0 && dx < gw && dy < gh && grid[dy * gw + dx] !== LOCKED) {
@@ -401,7 +325,7 @@
 
     if (selectedTool === 'select') {
       if (sel && x >= sel.x && x < sel.x + sel.w && y >= sel.y && y < sel.y + sel.h) {
-        snapshot();
+        history.snapshot();
         moveBuffer = [];
         for (let yy = sel.y; yy < sel.y + sel.h; yy++) {
           for (let xx = sel.x; xx < sel.x + sel.w; xx++) {
@@ -427,14 +351,14 @@
 
     if (selectedTool === 'fill') {
       if (getCell(x, y) === LOCKED) return;
-      snapshot();
+      history.snapshot();
       floodFill(x, y, isTemplateMode() ? UNCOLORED : selectedColor);
       draw();
       return;
     }
     if (selectedTool === 'picker') { pick(e); return; }
 
-    snapshot();
+    history.snapshot();
     painting = true;
     lastCell = { x, y };
     applyToCell(x, y);
@@ -528,7 +452,7 @@
   function cutSelection() {
     if (!sel || !gw) return;
     copySelection();
-    snapshot();
+    history.snapshot();
     for (let yy = sel.y; yy < sel.y + sel.h; yy++) {
       for (let xx = sel.x; xx < sel.x + sel.w; xx++) {
         if (grid[yy * gw + xx] !== LOCKED) grid[yy * gw + xx] = null;
@@ -628,8 +552,8 @@
     grid = cells.slice();
     gw = w; gh = h;
     curType = type; curId = id; curName = name;
-    history = []; histIdx = -1;
-    snapshot();
+    history.reset();
+    history.snapshot();
     updateDocHeader();
     updateModeUI();
     zoom = 1;
@@ -667,9 +591,6 @@
   }
 
   /* ---------- templates / designs ---------- */
-  function templateGridToDesignGrid(tgrid) {
-    return tgrid.map(c => c ? c : LOCKED);
-  }
   function templateNameById(id) {
     const t = state.templates.find(x => x.id === id);
     return t ? t.name : null;
@@ -865,47 +786,26 @@
   function exportPNG() {
     if (!gw) return;
     const oldGrid = showGrid, oldVis = traceVisible;
-    showGrid = false; traceVisible = false;
-    draw();
-    const url = canvas.toDataURL('image/png');
-    showGrid = oldGrid; traceVisible = oldVis;
-    draw();
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = (curName || 'beadpix') + '.png';
-    a.click();
+    io.exportPNG(canvas, curName, function () {
+      showGrid = false; traceVisible = false; draw();
+    }, function () {
+      showGrid = oldGrid; traceVisible = oldVis; draw();
+    });
   }
 
   function exportJSON() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'beadpix-backup.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
+    io.exportJSON(state);
   }
 
   function importJSON() {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'application/json';
-    input.addEventListener('change', () => {
-      const f = input.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const data = JSON.parse(r.result);
-          if (!Array.isArray(data.colors) || !Array.isArray(data.templates) || !Array.isArray(data.designs)) throw new Error('bad');
-          state = data;
-          save(); renderPalette(); renderLists();
-          if (selectedColor && !colorByCode(selectedColor)) selectedColor = state.colors.length ? state.colors[0].code : null;
-          draw();
-        } catch (err) { confirmValue('File non valido.', true); }
-      };
-      r.readAsText(f);
+    io.importJSON(function (data) {
+      state = data;
+      save(); renderPalette(); renderLists();
+      if (selectedColor && !colorByCode(selectedColor)) selectedColor = state.colors.length ? state.colors[0].code : null;
+      draw();
+    }, function () {
+      confirmValue('File non valido.', true);
     });
-    input.click();
   }
 
   /* ---------- header buttons ---------- */
@@ -990,8 +890,8 @@
     bindModal('new-modal');
     bindModal('count-modal');
     bindModal('tpl-modal');
-    bindModal('prompt-modal', () => settlePrompt(null));
-    bindModal('confirm-modal', () => settleConfirm(false));
+    bindModal('prompt-modal', () => modals.settlePrompt(null));
+    bindModal('confirm-modal', () => modals.settleConfirm(false));
 
     document.getElementById('tpl-ok').addEventListener('click', () => {
       const name = document.getElementById('tpl-name').value.trim() || 'template';
@@ -1004,12 +904,7 @@
     });
     document.getElementById('tpl-cancel').addEventListener('click', () => document.getElementById('tpl-modal').classList.add('hidden'));
 
-    document.getElementById('prompt-ok').addEventListener('click', () => settlePrompt(document.getElementById('prompt-input').value));
-    document.getElementById('prompt-cancel').addEventListener('click', () => settlePrompt(null));
-    document.getElementById('prompt-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') settlePrompt(document.getElementById('prompt-input').value); });
-
-    document.getElementById('confirm-ok').addEventListener('click', () => settleConfirm(true));
-    document.getElementById('confirm-cancel').addEventListener('click', () => settleConfirm(false));
+    modals.bind();
   }
 
   document.addEventListener('DOMContentLoaded', init);

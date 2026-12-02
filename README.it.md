@@ -122,17 +122,38 @@ main.js           processo principale Electron (finestra)
 src/index.html    markup dell'interfaccia
 src/style.css     stili
 src/js/palette.js palette Artkal e marche
-src/js/app.js     logica editor (tela, strumenti, template, storage, export)
+src/js/core.js    helper puri (uid, linee, conversione griglia)
+src/js/store.js   localStorage e migrazioni
+src/js/history.js snapshot undo/redo
+src/js/modals.js  modali prompt e conferme
+src/js/io.js      export/import JSON e PNG
+src/js/app.js     orchestrazione editor (tela, strumenti, template)
 ```
 
 `package.json` contiene le dipendenze di sviluppo Electron, la configurazione
 di build e lo script `start`.
 
+## Test e lint
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+npm run lint
+```
+
+I test Playwright usano il renderer web con un server statico locale sulla porta
+4174. Coprono avvio, disegno e undo, template → design, migrazione del vecchio
+store, collegamento design/template, migrazione palette, export JSON e PNG,
+import JSON e file non validi. GitHub Actions esegue lint e test a ogni push e
+pull request.
+
 ## Limiti noti
 
 - Interfaccia solo in italiano.
 - Le build macOS e Windows non sono firmate: il sistema può avvisare al primo avvio.
-- Nessun test automatico; export/import e migrazioni si verificano a mano.
+- `src/js/app.js` resta l'orchestratore; la separazione di viste/renderer e la
+  pulizia CSS sono ancora da fare.
 - Lo stato è legato al profilo dell'app, quindi i backup sono l'unico formato
   portabile.
 

@@ -118,7 +118,12 @@ main.js           Electron main process (window setup)
 src/index.html    UI markup
 src/style.css     Styles
 src/js/palette.js Artkal palette and brands
-src/js/app.js     Editor logic (canvas, tools, templates, storage, export)
+src/js/core.js    Pure helpers (uid, lines, grid conversion)
+src/js/store.js   localStorage and migrations
+src/js/history.js Undo/redo snapshots
+src/js/modals.js  Prompt and confirm modals
+src/js/io.js      JSON and PNG export/import
+src/js/app.js     Editor orchestration (canvas, tools, templates)
 ```
 
 `package.json` contains the Electron dev dependencies, the build configuration
@@ -134,17 +139,18 @@ npm run lint
 ```
 
 The Playwright tests run the web renderer against a local static server on port
-4174. They cover startup, the legacy store migration, design/template linking,
-palette migration, JSON and PNG export, JSON import and invalid files. GitHub
-Actions runs lint and tests on every push and pull request.
+4174. They cover startup, drawing and undo, template → design, the legacy store
+migration, design/template linking, palette migration, JSON and PNG export, JSON
+import and invalid files. GitHub Actions runs lint and tests on every push and
+pull request.
 
 ## Known limitations
 
 - The UI is Italian-only.
 - The macOS and Windows builds are unsigned, so the system may warn on first launch.
 - State is tied to the app profile, so backups are the only portable format.
-- `src/js/app.js` is still monolithic; the planned module split and CSS cleanup
-  are pending.
+- `src/js/app.js` is still the orchestrator; the views/renderer split and CSS
+  cleanup are pending.
 
 ## License
 
