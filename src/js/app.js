@@ -355,7 +355,6 @@
   /* ---------- painting ---------- */
   let painting = false;
   let lastCell = null;
-  let strokeTookSnapshot = false;
   let panning = false;
   let panStartX = 0, panStartY = 0, panStartTX = 0, panStartTY = 0;
 
@@ -436,7 +435,6 @@
     if (selectedTool === 'picker') { pick(e); return; }
 
     snapshot();
-    strokeTookSnapshot = true;
     painting = true;
     lastCell = { x, y };
     applyToCell(x, y);
@@ -503,7 +501,6 @@
     panning = false;
     painting = false;
     lastCell = null;
-    strokeTookSnapshot = false;
   });
 
   canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); pick(e); });

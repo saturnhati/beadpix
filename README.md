@@ -1,5 +1,7 @@
 # BeadPix
 
+[![CI](https://github.com/saturnhati/beadpix/actions/workflows/ci.yml/badge.svg)](https://github.com/saturnhati/beadpix/actions/workflows/ci.yml)
+
 A desktop pixel-art editor for fuse beads. Draw on a bead grid, build reusable
 templates, and trace a reference image. Count the beads you need and export the
 result as a PNG or a JSON backup.
@@ -16,7 +18,7 @@ result as a PNG or a JSON backup.
   created empty or from a template, which keeps the template shape locked.
 - **Image tracing**: load a reference image and move, zoom or fade it under the
   grid. Fit it to the grid or lock it to one image pixel per bead.
-- **Artkal C-series palette**: 51 colors with real hex values; add, edit or
+- **Artkal C-series palette**: 48 colors with real hex values; add, edit or
   delete colors and filter the palette by brand.
 - **Bead count**: per-color totals plus the number of cells still to color.
 - **PNG export**: clean image without grid or tracing overlay.
@@ -122,12 +124,27 @@ src/js/app.js     Editor logic (canvas, tools, templates, storage, export)
 `package.json` contains the Electron dev dependencies, the build configuration
 and the `start` script.
 
+## Tests and lint
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+npm run lint
+```
+
+The Playwright tests run the web renderer against a local static server on port
+4174. They cover startup, the legacy store migration, design/template linking,
+palette migration, JSON and PNG export, JSON import and invalid files. GitHub
+Actions runs lint and tests on every push and pull request.
+
 ## Known limitations
 
 - The UI is Italian-only.
 - The macOS and Windows builds are unsigned, so the system may warn on first launch.
-- No automated tests; export/import and migrations are checked manually.
 - State is tied to the app profile, so backups are the only portable format.
+- `src/js/app.js` is still monolithic; the planned module split and CSS cleanup
+  are pending.
 
 ## License
 

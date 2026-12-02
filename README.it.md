@@ -1,5 +1,7 @@
 # BeadPix
 
+[![CI](https://github.com/saturnhati/beadpix/actions/workflows/ci.yml/badge.svg)](https://github.com/saturnhati/beadpix/actions/workflows/ci.yml)
+
 Editor desktop di pixel art per perline a fusione. Disegni su una griglia di
 perline, crei template riutilizzabili e ricalchi un'immagine di riferimento.
 Conti le perline necessarie ed esporti il risultato in PNG o in un backup JSON.
@@ -17,7 +19,7 @@ Conti le perline necessarie ed esporti il risultato in PNG o in un backup JSON.
 - **Ricalco immagine**: carica un'immagine di riferimento e spostala,
   ingrandiscila o rendila più trasparente sotto la griglia. Adattala alla griglia
   o bloccala a un pixel immagine per perlina.
-- **Palette Artkal serie C**: 51 colori con hex reali; aggiungi, modifica o
+- **Palette Artkal serie C**: 48 colori con hex reali; aggiungi, modifica o
   elimina colori e filtra la palette per marca.
 - **Conteggio perline**: totali per colore più le celle ancora da colorare.
 - **Export PNG**: immagine pulita, senza griglia né immagine di ricalco.

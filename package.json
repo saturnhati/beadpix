@@ -12,7 +12,10 @@
     "dist": "electron-builder && node scripts/add-readme-to-zip.js",
     "dist:mac": "electron-builder --mac && node scripts/add-readme-to-zip.js",
     "dist:win": "electron-builder --win",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "lint": "eslint .",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
   },
   "keywords": [
     "fuse-beads",
@@ -33,9 +36,12 @@
   },
   "homepage": "https://github.com/saturnhati/beadpix#readme",
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "electron": "41.10.6",
     "electron-builder": "26.18.0",
-    "electron-reloader": "1.2.3"
+    "electron-reloader": "1.2.3",
+    "eslint": "10.16.0",
+    "globals": "17.15.0"
   },
   "build": {
     "appId": "com.saturnhati.beadpix",
