@@ -349,7 +349,7 @@ canvas { image-rendering: pixelated; }
 
 @media (max-width: 999px), (hover: none) and (pointer: coarse) {
   body { overflow: hidden; }
-  .topbar, .layout { visibility: hidden; }
+  .topbar, .layout { display: none; }
   .mobile-gate {
     position: fixed;
     inset: 0;
