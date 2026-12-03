@@ -2,7 +2,7 @@
   "name": "beadpix",
   "productName": "BeadPix",
   "desktopName": "beadpix.desktop",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Desktop pixel-art editor for fuse beads with templates, image tracing and a customizable Artkal palette.",
   "main": "main.js",
   "private": true,
@@ -68,7 +68,10 @@
       "target": [
         {
           "target": "zip",
-          "arch": ["arm64", "x64"]
+          "arch": [
+            "arm64",
+            "x64"
+          ]
         }
       ]
     },
@@ -77,7 +80,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
@@ -94,7 +99,10 @@
       "target": [
         {
           "target": "AppImage",
-          "arch": ["x64", "arm64"]
+          "arch": [
+            "x64",
+            "arm64"
+          ]
         }
       ]
     }
