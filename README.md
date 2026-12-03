@@ -42,6 +42,7 @@ only.
 ## Download
 
 Prebuilt apps are on the [latest release](https://github.com/saturnhati/beadpix/releases/latest).
+Current release: **1.0.5**, with the MIT license included inside every package.
 
 - **macOS**: `.zip` for Apple Silicon or Intel. Unzip it, drag `BeadPix.app` into Applications, then allow it in System Settings > Privacy & Security. The ZIP includes `README.txt` with the full steps.
 - **Windows**: `.exe` installer. SmartScreen may warn; choose More info then Run anyway.
@@ -78,6 +79,9 @@ Installers and archives are written to `dist/`. The macOS and Windows builds are
 
 All state lives in the Electron renderer's `localStorage` under the key
 `beadpix:v1`.
+
+The web demo also ships [privacy.html](privacy.html): no cookies, analytics or third-party requests.
+Tracing images are processed locally and never uploaded.
 
 ### Profile folders
 
