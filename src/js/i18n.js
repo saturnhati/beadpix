@@ -58,6 +58,7 @@
       'list.delete': 'Elimina',
       'list.open': 'Apri',
       'list.from': 'da: {name}',
+      'doc.from': ' · da: {name}',
       'list.none': 'n/d',
 
       'modal.color': 'Colore',
@@ -164,6 +165,7 @@
       'list.delete': 'Delete',
       'list.open': 'Open',
       'list.from': 'from: {name}',
+      'doc.from': ' · from: {name}',
       'list.none': 'n/a',
 
       'modal.color': 'Color',

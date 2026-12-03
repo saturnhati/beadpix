@@ -94,7 +94,7 @@
       const sz = document.createElement('span');
       sz.className = 'sz'; sz.textContent = d.width + '×' + d.height;
       const del = document.createElement('button');
-      del.textContent = '✕'; del.title = 'Elimina';
+      del.textContent = '✕'; del.title = tr('list.delete');
       del.addEventListener('click', () => handlers.onDelete(d));
       it.appendChild(wrap); it.appendChild(sz); it.appendChild(del);
       container.appendChild(it);
