@@ -66,3 +66,16 @@ Source:  https://github.com/saturnhati/beadpix
 License: MIT
 
 BeadPix is an independent project, not affiliated with Hama, Artkal or Perler.
+
+============================================================
+Licenza / License
+============================================================
+
+BeadPix è distribuito con licenza MIT.
+BeadPix is released under the MIT License.
+
+Il testo completo è nel file LICENSE incluso nell'app (Resources/LICENSE)
+e nel repository: https://github.com/saturnhati/beadpix
+
+I font Press Start 2P e VT323 sono inclusi con licenza SIL Open Font
+License 1.1; i testi sono in src/fonts/OFL-*.txt.
